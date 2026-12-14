@@ -28,7 +28,7 @@ SolidCraft's interference check on both designs.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Phase end, step 4: the phase-end list worked through.
+**Now:** Phase end, step 5: the forward look, and the Later rows offered to Dan.
 
 ***
 
@@ -887,7 +887,9 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
 - [x] **3. The phase-end council** (`…-phase-3-end-council.md`, with its Design-page line): no
   critical findings, 3 important (the notes' fix for a tight rim; the generator's inline block and
   a shared helper for the next generator), 22 minor
-- [ ] **4. The phase-end list worked through**
+- [x] **4. The phase-end list worked through:** five rows fixed in `1eebe3f`, two moved to Later
+  (S44); the end council's findings fixed in `1eebe3f`, `b5ef976` and `c55ab15`, or moved to
+  Later (S44, S45), as its decisions table records
 - [ ] **5. The forward look, and the Later rows offered to Dan**
 - [ ] **6. The retro** (`…-phase-3-retro.md`, with its Design-page line)
 - [ ] **7. The changelog and status**
@@ -903,10 +905,10 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
 
 | Source | Severity | File | Item | Status |
 |---|---|---|---|---|
-| Phase start, reliability 9 | Minor | `scripts/gauges.py` | It writes its scripts to `<root>/.git/`, which is a file in a git worktree; `scripts/bunny.py` asks `git rev-parse --git-dir` | open |
-| Task 1, Standards 3 | Minor | `scripts/bunny.py` | `check()` and the `__main__` block have no tests: `conftest.fake_cli` can't answer `--results` | open |
-| Task 1, Standards 5 and 6 | Minor | `scripts/bunny.py` | The version is chosen by comparing the slug in three places (`design()`, `head()`, `check()`'s rods); `loop()`'s `translate` never varies; one table of the two versions would do | open |
-| Task 1, Standards 7 and 9 | Minor | `scripts/bunny.py` | `neck_top` is worked out twice in Python, and nine constants are assigned by position in one tuple | open |
-| Task 1, Standards 8 | Minor | `scripts/bunny.py` | `SIZES` holds every parameter, its name clashing with `model.yml`'s `sizes:` and the test's `SIZES` | open |
-| Task 1, Standards 10 and 11 | Minor | `tests/test_bunny_ball_holder.py` | `vertices()` repeats `conftest.stl_extents`'s parsing, and `INLAYS` copies `bunny.INLAYS` | open |
-| Phase end, final review, standards 8 | Minor | `scripts/bunny.py`, `tests/test_bunny_ball_holder.py`, the Makefile's help | The indoor size, 73 mm, is written in five places; `check()` doesn't read `model.yml`'s sizes, since the script runs without the project's YAML reader | open |
+| Phase start, reliability 9 | Minor | `scripts/gauges.py` | It writes its scripts to `<root>/.git/`, which is a file in a git worktree; `scripts/bunny.py` asks `git rev-parse --git-dir` | Later, S44 |
+| Task 1, Standards 3 | Minor | `scripts/bunny.py` | `check()` and the `__main__` block have no tests: `conftest.fake_cli` can't answer `--results` | Later, S44 |
+| Task 1, Standards 5 and 6 | Minor | `scripts/bunny.py` | The version is chosen by comparing the slug in three places (`design()`, `head()`, `check()`'s rods); `loop()`'s `translate` never varies; one table of the two versions would do | fixed, `1eebe3f` |
+| Task 1, Standards 7 and 9 | Minor | `scripts/bunny.py` | `neck_top` is worked out twice in Python, and nine constants are assigned by position in one tuple | fixed, `1eebe3f` |
+| Task 1, Standards 8 | Minor | `scripts/bunny.py` | `SIZES` holds every parameter, its name clashing with `model.yml`'s `sizes:` and the test's `SIZES` | fixed, `1eebe3f` |
+| Task 1, Standards 10 and 11 | Minor | `tests/test_bunny_ball_holder.py` | `vertices()` repeats `conftest.stl_extents`'s parsing, and `INLAYS` copies `bunny.INLAYS` | fixed, `1eebe3f` |
+| Phase end, final review, standards 8 | Minor | `scripts/bunny.py`, `tests/test_bunny_ball_holder.py`, the Makefile's help | The indoor size, 73 mm, is written in five places; `check()` doesn't read `model.yml`'s sizes, since the script runs without the project's YAML reader | fixed, `1eebe3f`: `check()` reads `model.yml`'s sizes |

@@ -199,3 +199,29 @@ The bunny tests pass (36 in 0.81 s).
 Verdict: the generator and test pair is about as simple as a fully parametric, STL-checked design
 allows. Do items 1 and 3 now: one commit with no rebuild. Leave the shared helper and a
 design-regeneration target for the next generated model.
+
+## Decisions
+
+Each claim was checked before acting. One didn't hold: reliability 1 read the unchanged STL and
+picture hashes in `c1aa296`'s `build.json` as a hand edit, but `make models` rebuilt both models
+there ("2 built"), and solidcraft-cli 0.63.0 exported byte-identical files, so their hashes stayed.
+
+| Finding | Severity | Decision |
+|---|---|---|
+| Goal fit 1: no fix in the notes for a ball of the right size that won't go in | Important | fixed in `c55ab15`: sand the bevel or `grip` 6 mm; `grip` 7 mm if it falls out |
+| Simplicity 1, reliability 4: the inline script block; `cli()`; the typed-in sizes | Important | fixed in `1eebe3f`: no block, `models.cli()` and `models.sizes()` |
+| Simplicity 2: a shared helper and targets for the next generator | Important | Later, S44: worth doing when a third generator arrives |
+| Simplicity 3: the phase-end list's generator rows | Minor | fixed in `1eebe3f`, the scripts byte-identical; `check()`'s test to Later, S44 |
+| Goal fit 3, simplicity 4: a test that restated an expression; S40's and S42's proof | Minor | fixed in `1eebe3f` and `c55ab15` |
+| Goal fit 2: why B hangs upright | Minor | fixed in `c55ab15`: the notes and S41 |
+| Goal fit 4 and 5: the pictures alike; "for 73 mm" | Minor | Later, S45 |
+| Goal fit 6: the holder can't stand | Minor | fixed in `c55ab15`: the notes say it hangs |
+| Reliability 1: `build.json` thought edited by hand | Minor | not so (above); no change |
+| Reliability 2: a length in another unit shown wrongly | Minor | fixed in `b5ef976` |
+| Reliability 3: the drift test reads parameters only | Minor | Later, S44 |
+| Reliability 5: the git-directory test and `GIT_DIR` | Minor | fixed in `1eebe3f` |
+| Reliability 6 to 9: the band under the window, the ball's size, the head's brim, the glue | Minor | fixed in `c55ab15`: the notes and print settings; whether the band holds is S43's |
+| Simplicity 5: the two `model.yml` files drifting apart | Minor | fixed in `c55ab15`: a test holds them alike |
+| Simplicity 6: docs beyond `AGENTS.md` | Minor | Ruling: kept; the listings are the rules', and the findings table stands in for a close that named findings by number only. If wrong: a few dozen lines of plan to skip |
+| Security 1 and 2: the commits' time zone; the published text on the design's origin | Minor | to Dan, in the push request |
+
