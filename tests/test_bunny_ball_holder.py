@@ -9,12 +9,13 @@ from __future__ import annotations
 import json
 import math
 import struct
+import subprocess
 from functools import cache
 from pathlib import Path
 
-import bunny
 import pytest
 
+import bunny
 import models
 from conftest import body, params
 
@@ -93,12 +94,13 @@ def test_the_ball_snaps_past_the_rim_and_barely_rattles(model: models.Model, bal
 
 
 @BOTH
-def test_the_rim_is_a_closed_hoop_under_the_window(model: models.Model) -> None:
+@SIZES
+def test_the_rim_is_a_closed_hoop_under_the_window(model: models.Model, ball_d: float) -> None:
     p = params(model)
-    band = [v for v in inside(model, 74.0) if -p["grip"] <= v[2] <= -p["grip"] + 1]
+    band = [v for v in inside(model, ball_d) if -p["grip"] <= v[2] <= -p["grip"] + 1]
     sectors = {int(math.degrees(math.atan2(y, x)) // 30) for x, y, _ in band}
     assert len(sectors) == 12  # the rim runs all the way round, the front included
-    assert p["window_z"] - p["window_r"] >= -p["grip"] + 3
+    assert p["window_z"] - p["window_r"] >= -p["grip"] + 3.5
 
 
 @BOTH
@@ -196,4 +198,17 @@ def test_the_notes_give_the_fit_numbers(model: models.Model) -> None:
 def test_the_saved_design_is_the_generators(model: models.Model) -> None:
     saved = json.loads(model.design.read_text(encoding="utf-8"))["params"]
     made = [c["params"] for c in bunny.design(model.slug) if c["command"] == "parameters.add"]
-    assert [(s["name"], s["expr"]) for s in saved] == [(m["name"], m["expression"]) for m in made]
+    pairs = [(s["name"], s["expr"], s["comment"]) for s in saved]
+    assert pairs == [(m["name"], m["expression"], m["comment"]) for m in made]
+
+
+def test_the_generator_runs_the_cli_solidcraft_cli_names(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SOLIDCRAFT_CLI", "/opt/other/solidcraft-cli")
+    assert bunny.cli() == "/opt/other/solidcraft-cli"
+    monkeypatch.delenv("SOLIDCRAFT_CLI")
+    assert bunny.cli() == "solidcraft-cli"
+
+
+def test_the_generator_refuses_a_folder_that_is_not_a_git_repo(tmp_path: Path) -> None:
+    with pytest.raises(subprocess.CalledProcessError):
+        bunny.git_dir(tmp_path)  # not into the folder itself, where its scripts would be committed

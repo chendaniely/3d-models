@@ -6,9 +6,12 @@ argv[1], one per version, the keyring loop behind the ears or on the back of the
 by solidcraft-cli, saves models/<slug>/<slug>.sc. Then `make models` builds them.
 
     uv run scripts/bunny.py .            then, for each:  solidcraft-cli run <the script>
-    uv run scripts/bunny.py . --check    each saved design at 74 and 73 mm, with a test ball and
+    make bunny-check                     each saved design at 74 and 73 mm, with a test ball and
                                          a 5 mm rod through its loop: SolidCraft's interference
-                                         check must find no overlap (needs solidcraft-cli)
+                                         check must find no overlap (needs SolidCraft; it runs
+                                         `uv run scripts/bunny.py . --check`)
+
+SOLIDCRAFT_CLI names the CLI to run (default: solidcraft-cli), as for scripts/models.py.
 
 Millimetres, Z up, the ball's centre at the origin, the face towards -Y. Five bodies: Body (the
 shell that holds the ball, its arms, its neck and the peg), Head (glued onto the peg, with the
@@ -17,6 +20,7 @@ parameter of the saved design: changing ball_d (73 mm for an indoor ball) rebuil
 
 import json
 import math
+import os
 import subprocess
 import sys
 import tempfile
@@ -67,7 +71,7 @@ SIZES = [
     P("r_in", "ball_d / 2 + ball_gap", "the shell's inside"),
     P("r_out", "r_in + wall", "the shell's outside"),
     P("window_r", "18 mm", "the round window in front, where the ball shows"),
-    P("window_z", "15 mm", "the window's centre: its bottom stays 3 mm above the rim"),
+    P("window_z", "15 mm", "the window's centre: its bottom stays 3.5 mm above the rim"),
     P("arm_r", "4.5 mm", "the stubby arms"),
     P("arm_in", "4 mm", "how far inside the shell's outside each arm starts"),
     P("arm_y", "-6 mm", "each arm's shoulder, forward of the ball's centre"),
@@ -330,9 +334,14 @@ def design(slug):
     return SIZES + (EAR_LOOP if ear else BACK_LOOP) + shell() + head(ear) + [save(slug)]
 
 
+def cli():
+    return os.environ.get("SOLIDCRAFT_CLI", "solidcraft-cli")
+
+
 def git_dir(root):
+    """The repo's git directory, a worktree's too; fails outside a repo."""
     out = subprocess.run(
-        ["git", "rev-parse", "--git-dir"], cwd=root, capture_output=True, text=True
+        ["git", "rev-parse", "--git-dir"], cwd=root, capture_output=True, text=True, check=True
     )
     return (root / out.stdout.strip()).resolve()
 
@@ -359,7 +368,7 @@ def check(root):
                 design_path = root / "models" / slug / f"{slug}.sc"
                 subprocess.run(
                     [
-                        "solidcraft-cli",
+                        cli(),
                         "run",
                         str(path),
                         "--in",

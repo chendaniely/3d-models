@@ -285,7 +285,7 @@
       "value": 18.0
     },
     {
-      "comment": "the window's centre: its bottom stays 3 mm above the rim",
+      "comment": "the window's centre: its bottom stays 3.5 mm above the rim",
       "error": null,
       "expression": "15 mm",
       "model": false,
@@ -650,7 +650,7 @@
     {
       "error": null,
       "id": 1,
-      "ms": 4.074209,
+      "ms": 3.488334,
       "name": "Sphere1",
       "rolled_back": false,
       "suppressed": false,
@@ -660,7 +660,7 @@
     {
       "error": null,
       "id": 2,
-      "ms": 18.265584,
+      "ms": 12.714333,
       "name": "Cylinder1",
       "rolled_back": false,
       "suppressed": false,
@@ -670,7 +670,7 @@
     {
       "error": null,
       "id": 3,
-      "ms": 10.052416999999998,
+      "ms": 6.535709,
       "name": "Cylinder2",
       "rolled_back": false,
       "suppressed": false,
@@ -680,7 +680,7 @@
     {
       "error": null,
       "id": 4,
-      "ms": 39.042625,
+      "ms": 36.137750000000004,
       "name": "Cylinder3",
       "rolled_back": false,
       "suppressed": false,
@@ -690,7 +690,7 @@
     {
       "error": null,
       "id": 5,
-      "ms": 235.002458,
+      "ms": 228.118292,
       "name": "Sphere2",
       "rolled_back": false,
       "suppressed": false,
@@ -700,7 +700,7 @@
     {
       "error": null,
       "id": 6,
-      "ms": 40.047667000000004,
+      "ms": 39.062,
       "name": "Cylinder4",
       "rolled_back": false,
       "suppressed": false,
@@ -710,7 +710,7 @@
     {
       "error": null,
       "id": 7,
-      "ms": 118.776084,
+      "ms": 119.108167,
       "name": "Sphere3",
       "rolled_back": false,
       "suppressed": false,
@@ -720,7 +720,7 @@
     {
       "error": null,
       "id": 8,
-      "ms": 104.887084,
+      "ms": 106.79412500000001,
       "name": "Sphere4",
       "rolled_back": false,
       "suppressed": false,
@@ -730,7 +730,7 @@
     {
       "error": null,
       "id": 9,
-      "ms": 40.924292,
+      "ms": 42.423125,
       "name": "Box1",
       "rolled_back": false,
       "suppressed": false,
@@ -740,7 +740,7 @@
     {
       "error": null,
       "id": 10,
-      "ms": 131.829667,
+      "ms": 137.8375,
       "name": "Cylinder5",
       "rolled_back": false,
       "suppressed": false,
@@ -750,7 +750,7 @@
     {
       "error": null,
       "id": 11,
-      "ms": 160.955625,
+      "ms": 172.78412500000002,
       "name": "Chamfer1",
       "rolled_back": false,
       "suppressed": false,
@@ -760,7 +760,7 @@
     {
       "error": null,
       "id": 12,
-      "ms": 163.967958,
+      "ms": 179.058209,
       "name": "Chamfer2",
       "rolled_back": false,
       "suppressed": false,
@@ -770,7 +770,7 @@
     {
       "error": null,
       "id": 13,
-      "ms": 2.300375,
+      "ms": 2.438084,
       "name": "Sphere5",
       "rolled_back": false,
       "suppressed": false,
@@ -780,7 +780,7 @@
     {
       "error": null,
       "id": 14,
-      "ms": 4.04475,
+      "ms": 4.087833,
       "name": "Scale1",
       "rolled_back": false,
       "suppressed": false,
@@ -790,7 +790,7 @@
     {
       "error": null,
       "id": 15,
-      "ms": 0.034125,
+      "ms": 0.032875,
       "name": "Move1",
       "rolled_back": false,
       "suppressed": false,
@@ -800,7 +800,7 @@
     {
       "error": null,
       "id": 16,
-      "ms": 2.3925,
+      "ms": 2.537084,
       "name": "Sphere6",
       "rolled_back": false,
       "suppressed": false,
@@ -810,7 +810,7 @@
     {
       "error": null,
       "id": 17,
-      "ms": 4.0935,
+      "ms": 4.42575,
       "name": "Scale2",
       "rolled_back": false,
       "suppressed": false,
@@ -820,7 +820,7 @@
     {
       "error": null,
       "id": 18,
-      "ms": 0.014917,
+      "ms": 0.027125,
       "name": "Move2",
       "rolled_back": false,
       "suppressed": false,
@@ -830,7 +830,7 @@
     {
       "error": null,
       "id": 19,
-      "ms": 0.008375,
+      "ms": 0.009084,
       "name": "Move3",
       "rolled_back": false,
       "suppressed": false,
@@ -840,7 +840,7 @@
     {
       "error": null,
       "id": 20,
-      "ms": 19.779958999999998,
+      "ms": 20.770291999999998,
       "name": "Combine1",
       "rolled_back": false,
       "suppressed": false,
@@ -850,7 +850,7 @@
     {
       "error": null,
       "id": 21,
-      "ms": 2.362416,
+      "ms": 2.600583,
       "name": "Sphere7",
       "rolled_back": false,
       "suppressed": false,
@@ -860,7 +860,7 @@
     {
       "error": null,
       "id": 22,
-      "ms": 3.9299169999999997,
+      "ms": 3.9399170000000003,
       "name": "Scale3",
       "rolled_back": false,
       "suppressed": false,
@@ -870,7 +870,7 @@
     {
       "error": null,
       "id": 23,
-      "ms": 0.017458,
+      "ms": 0.025707999999999998,
       "name": "Move4",
       "rolled_back": false,
       "suppressed": false,
@@ -880,7 +880,7 @@
     {
       "error": null,
       "id": 24,
-      "ms": 0.011125,
+      "ms": 0.017792,
       "name": "Move5",
       "rolled_back": false,
       "suppressed": false,
@@ -890,7 +890,7 @@
     {
       "error": null,
       "id": 25,
-      "ms": 24.820083,
+      "ms": 25.264708,
       "name": "Combine2",
       "rolled_back": false,
       "suppressed": false,
@@ -900,7 +900,7 @@
     {
       "error": null,
       "id": 26,
-      "ms": 3.324166,
+      "ms": 3.606458,
       "name": "Torus1",
       "rolled_back": false,
       "suppressed": false,
@@ -910,7 +910,7 @@
     {
       "error": null,
       "id": 27,
-      "ms": 0.023917,
+      "ms": 0.034708,
       "name": "Move6",
       "rolled_back": false,
       "suppressed": false,
@@ -920,7 +920,7 @@
     {
       "error": null,
       "id": 28,
-      "ms": 0.008792,
+      "ms": 0.010750000000000001,
       "name": "Move7",
       "rolled_back": false,
       "suppressed": false,
@@ -930,7 +930,7 @@
     {
       "error": null,
       "id": 29,
-      "ms": 33.901416,
+      "ms": 33.107375000000005,
       "name": "Combine3",
       "rolled_back": false,
       "suppressed": false,
@@ -940,7 +940,7 @@
     {
       "error": null,
       "id": 30,
-      "ms": 58.915417,
+      "ms": 61.612,
       "name": "Box2",
       "rolled_back": false,
       "suppressed": false,
@@ -950,7 +950,7 @@
     {
       "error": null,
       "id": 31,
-      "ms": 15.441708,
+      "ms": 16.161541,
       "name": "Cylinder6",
       "rolled_back": false,
       "suppressed": false,
@@ -960,7 +960,7 @@
     {
       "error": null,
       "id": 32,
-      "ms": 67.743708,
+      "ms": 66.908542,
       "name": "Chamfer3",
       "rolled_back": false,
       "suppressed": false,
@@ -970,7 +970,7 @@
     {
       "error": null,
       "id": 33,
-      "ms": 2.263,
+      "ms": 2.2161250000000003,
       "name": "Sphere8",
       "rolled_back": false,
       "suppressed": false,
@@ -980,7 +980,7 @@
     {
       "error": null,
       "id": 34,
-      "ms": 3.596417,
+      "ms": 3.630292,
       "name": "Scale4",
       "rolled_back": false,
       "suppressed": false,
@@ -990,7 +990,7 @@
     {
       "error": null,
       "id": 35,
-      "ms": 0.018083,
+      "ms": 0.02025,
       "name": "Move8",
       "rolled_back": false,
       "suppressed": false,
@@ -1000,7 +1000,7 @@
     {
       "error": null,
       "id": 36,
-      "ms": 2.119084,
+      "ms": 2.341791,
       "name": "Sphere9",
       "rolled_back": false,
       "suppressed": false,
@@ -1010,7 +1010,7 @@
     {
       "error": null,
       "id": 37,
-      "ms": 3.873708,
+      "ms": 4.070417,
       "name": "Scale5",
       "rolled_back": false,
       "suppressed": false,
@@ -1020,7 +1020,7 @@
     {
       "error": null,
       "id": 38,
-      "ms": 0.011417,
+      "ms": 0.018083,
       "name": "Move9",
       "rolled_back": false,
       "suppressed": false,
@@ -1030,7 +1030,7 @@
     {
       "error": null,
       "id": 39,
-      "ms": 154.880667,
+      "ms": 156.37158300000002,
       "name": "Combine4",
       "rolled_back": false,
       "suppressed": false,
@@ -1040,7 +1040,7 @@
     {
       "error": null,
       "id": 40,
-      "ms": 1.9745409999999999,
+      "ms": 2.073459,
       "name": "Cylinder7",
       "rolled_back": false,
       "suppressed": false,
@@ -1050,7 +1050,7 @@
     {
       "error": null,
       "id": 41,
-      "ms": 1.819917,
+      "ms": 1.8439999999999999,
       "name": "Cylinder8",
       "rolled_back": false,
       "suppressed": false,
@@ -1060,7 +1060,7 @@
     {
       "error": null,
       "id": 42,
-      "ms": 1.426,
+      "ms": 1.447625,
       "name": "Box3",
       "rolled_back": false,
       "suppressed": false,
@@ -1070,7 +1070,7 @@
     {
       "error": null,
       "id": 43,
-      "ms": 0.03125,
+      "ms": 0.033457999999999995,
       "name": "Move10",
       "rolled_back": false,
       "suppressed": false,
@@ -1080,7 +1080,7 @@
     {
       "error": null,
       "id": 44,
-      "ms": 0.019875,
+      "ms": 0.021416,
       "name": "Move11",
       "rolled_back": false,
       "suppressed": false,
@@ -1090,7 +1090,7 @@
     {
       "error": null,
       "id": 45,
-      "ms": 1.164833,
+      "ms": 1.169583,
       "name": "Box4",
       "rolled_back": false,
       "suppressed": false,
@@ -1100,7 +1100,7 @@
     {
       "error": null,
       "id": 46,
-      "ms": 0.020125,
+      "ms": 0.019375,
       "name": "Move12",
       "rolled_back": false,
       "suppressed": false,
@@ -1110,7 +1110,7 @@
     {
       "error": null,
       "id": 47,
-      "ms": 0.020083,
+      "ms": 0.017499999999999998,
       "name": "Move13",
       "rolled_back": false,
       "suppressed": false,
@@ -1120,7 +1120,7 @@
     {
       "error": null,
       "id": 48,
-      "ms": 5.3156669999999995,
+      "ms": 5.3427500000000006,
       "name": "Combine5",
       "rolled_back": false,
       "suppressed": false,
@@ -1130,7 +1130,7 @@
     {
       "error": null,
       "id": 49,
-      "ms": 28.983958,
+      "ms": 27.2205,
       "name": "Combine6",
       "rolled_back": false,
       "suppressed": false,
@@ -1140,7 +1140,7 @@
     {
       "error": null,
       "id": 50,
-      "ms": 31.405208,
+      "ms": 29.178375,
       "name": "Combine7",
       "rolled_back": false,
       "suppressed": false,
@@ -1150,7 +1150,7 @@
     {
       "error": null,
       "id": 51,
-      "ms": 59.330959,
+      "ms": 56.665959,
       "name": "Combine8",
       "rolled_back": false,
       "suppressed": false,
@@ -1160,7 +1160,7 @@
     {
       "error": null,
       "id": 52,
-      "ms": 0.014292,
+      "ms": 0.011542,
       "name": "Remove1",
       "rolled_back": false,
       "suppressed": false,
@@ -1170,7 +1170,7 @@
     {
       "error": null,
       "id": 53,
-      "ms": 172.999458,
+      "ms": 171.903,
       "name": "Combine9",
       "rolled_back": false,
       "suppressed": false,

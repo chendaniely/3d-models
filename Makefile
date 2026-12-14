@@ -4,7 +4,7 @@
 .DEFAULT_GOAL := help
 SHELL := /bin/bash
 
-.PHONY: help hooks check test test-utc lint leaks models models-check privacy strip docs
+.PHONY: help hooks check test test-utc lint leaks models models-check privacy strip docs bunny-check
 
 help: ## List the targets
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-13s %s\n", $$1, $$2}'
@@ -27,6 +27,9 @@ leaks: ## Scan the whole git history for secrets, merge commits' own changes inc
 
 models: ## Rebuild each changed design's STLs, picture and measurements (needs SolidCraft)
 	uv run --frozen scripts/models.py build
+
+bunny-check: ## Check the bunny ball holder's designs for overlaps at 74 and 73 mm (needs SolidCraft)
+	uv run scripts/bunny.py . --check
 
 models-check: ## Fail when a design has no build, a stale one, or the wrong name
 	uv run --frozen scripts/models.py check

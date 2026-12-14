@@ -63,7 +63,7 @@
       "name": "window_z",
       "expr": "15 mm",
       "unit": "mm",
-      "comment": "the window's centre: its bottom stays 3 mm above the rim",
+      "comment": "the window's centre: its bottom stays 3.5 mm above the rim",
       "model": false
     },
     {
