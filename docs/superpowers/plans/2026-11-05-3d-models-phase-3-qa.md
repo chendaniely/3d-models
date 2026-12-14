@@ -51,6 +51,12 @@ size's label.
 | 10 | Scenario: Dan asks for the next generated model. S44 would first give the generators one shared helper, one `make` target that writes and saves every generated design, and one overlap-check target. What does Dan expect? | Keep it optional: it stays in Later and is done as the first step of the next generated model, built against what that model needs. Not chosen: a small Phase 4 for it now, or dropping it | none given: he chose the recommended option |
 | 11 | Scenario: a visitor browses the Models page; the two bunny cards look alike apart from their titles, and the 73 mm download says only "for 73 mm". S45 would let a `model.yml` pick its picture's view (from behind) and label a size ("for an indoor ball"). What does Dan expect? | Keep it optional: it stays in Later, and the titles and notes tell the versions and sizes apart for now. Not chosen: a small Phase 4 for it now, or dropping it | none given: he chose the recommended option |
 
+## The push (2026-12-14)
+
+| # | Question | Answer | Dan's reason, in his words |
+|---|---|---|---|
+| 12 | Scenario: `phase-3` is ready; pushing it publishes six binary files, `bunny-ball-holder-ear-loop.stl`, `bunny-ball-holder-ear-loop-73mm.stl`, `bunny-ball-holder-ear-loop.png`, `bunny-ball-holder-back-loop.stl`, `bunny-ball-holder-back-loop-73mm.stl` and `bunny-ball-holder-back-loop.png` (19.4 MB); the commits show a -0500 time zone (main's are -0700), and the Phase 3 docs say the design began from a photo of someone else's print. Dan was shown both pictures. What does Dan expect? | OK, all six by name: push `phase-3`, open the PR, and merge it once CI is green, then check the live gallery pages. Not chosen: leaving the merge to Dan, or not pushing yet | none given: he chose the recommended option |
+
 ## Decided without Dan
 
 The mode is fully vibed, so each call below is the agent's, made on the evidence named, for Dan to
