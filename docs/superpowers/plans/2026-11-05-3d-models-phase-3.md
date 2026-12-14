@@ -28,7 +28,7 @@ SolidCraft's interference check on both designs.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Phase end, step 1: the final whole-branch review.
+**Now:** Phase end, step 2: the rest of the ledger copied into the plan.
 
 ***
 
@@ -77,6 +77,22 @@ unseen until a print.
 **Ruling:** the no-touch test reads the STL's corners, which sit on the true surface; its flat
 facets sag up to 0.026 mm inwards, so the ball has about 0.124 mm in the mesh against the design's
 0.15. `make bunny-check` checks the exact solids. If wrong: nothing, at that size.
+
+Task 1's review findings, which its close named by number only (the reports aren't in the repo):
+
+| Finding | Severity | Where | Fate |
+|---|---|---|---|
+| Standards 1: the interference check a raw command | Minor | `scripts/bunny.py:9-11` | fixed, `make bunny-check` (`c1aa296`) |
+| Standards 2: the CLI's name hard-coded | Minor | `scripts/bunny.py:360-363` | fixed, `SOLIDCRAFT_CLI` (`c1aa296`) |
+| Standards 3: `check()` and `__main__` untested | Minor | `scripts/bunny.py` | phase-end list |
+| Standards 4: `git_dir` without `check=True` | Minor | `scripts/bunny.py:333-337` | fixed (`c1aa296`) |
+| Standards 5 to 11: the version chosen by slug, `loop()`'s fixed `translate`, `neck_top` twice, `SIZES`'s name, the tuple of constants, `vertices()` and `INLAYS` duplicated | Minor | `scripts/bunny.py`, `tests/test_bunny_ball_holder.py` | phase-end list |
+| Standards 12: `bunny` not first-party for ruff | Minor | `pyproject.toml:35` | fixed (`c1aa296`) |
+| Spec 1: the window's comment said 3 mm | Minor | `scripts/bunny.py:70` | fixed, designs saved again (`c1aa296`) |
+| Spec 2 and 6: the hoop test's bound, and only at 74 mm | Minor | `tests/test_bunny_ball_holder.py:98-101` | fixed (`c1aa296`) |
+| Spec 3 and 5: ranges, not the spec's exact numbers | Minor | `tests/test_bunny_ball_holder.py:128-129, 152` | ruling, above |
+| Spec 4: the STL's facets sag 0.026 mm | Minor | `tests/test_bunny_ball_holder.py:82` | ruling, above |
+| Spec 7: S41 overstated how the holder hangs | Minor | the spec's S41 | fixed in the close (`5240621`), and again in `ce9427e` |
 
 **Tier:** 2 · **Scenarios:** S39, S40, S41, S42
 
@@ -852,7 +868,20 @@ The same nine steps as Phase 2's Task 15, each one box ending in its commit
 `Plan: docs/superpowers/plans/2026-11-05-3d-models-phase-3.md Phase end`), resumed at the first
 unticked box. This is the last phase planned: step 5 offers Dan each Later row by *Asking Dan*.
 
-- [ ] **1. The final whole-branch review**
+- [x] **1. The final whole-branch review:** Matt's `code-review`, two axes in two subagents, from
+  `101b87f` (the merge base with `main`): 2 important and 15 minor findings. One fix pass, each fix
+  its own commit: an angle parameter shown in degrees on the model pages (`3713483`, escaped from
+  Phase 1's gallery); `make bunny-check` with uv's `--frozen`, which broke the target
+  (`28481f8`) until it ran the script through the project's frozen Python (`155ed1c`); the docs
+  the review found untrue, and the bunny on the overview diagram (`ce9427e`). No re-review: no
+  fix changed behaviour beyond its finding, and the broken target was caught by running it.
+
+  **Ruling:** `AGENTS.md`'s command list now names `make bunny-check`: a fact added to the rules
+  file, no rule changed. If wrong: Dan reverts one sentence.
+
+  **Ruling:** Q&A 4's "one fresh review of the whole branch at the end" is executing-plans'
+  default; `AGENTS.md`'s *Each task's loop*, which outranks it (*Overrides*), adds Task 1's own
+  review, so the branch had two. If wrong: one round of review spent.
 - [ ] **2. The rest of the ledger copied into the plan**
 - [ ] **3. The phase-end council** (`…-phase-3-end-council.md`, with its Design-page line)
 - [ ] **4. The phase-end list worked through**
@@ -877,3 +906,4 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
 | Task 1, Standards 7 and 9 | Minor | `scripts/bunny.py` | `neck_top` is worked out twice in Python, and nine constants are assigned by position in one tuple | open |
 | Task 1, Standards 8 | Minor | `scripts/bunny.py` | `SIZES` holds every parameter, its name clashing with `model.yml`'s `sizes:` and the test's `SIZES` | open |
 | Task 1, Standards 10 and 11 | Minor | `tests/test_bunny_ball_holder.py` | `vertices()` repeats `conftest.stl_extents`'s parsing, and `INLAYS` copies `bunny.INLAYS` | open |
+| Phase end, final review, standards 8 | Minor | `scripts/bunny.py`, `tests/test_bunny_ball_holder.py`, the Makefile's help | The indoor size, 73 mm, is written in five places; `check()` doesn't read `model.yml`'s sizes, since the script runs without the project's YAML reader | open |
