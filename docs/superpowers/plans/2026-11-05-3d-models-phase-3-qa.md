@@ -36,6 +36,7 @@ likeness, before anything on `phase-3` is pushed.
 | # | Question | Answer | Dan's reason, in his words |
 |---|---|---|---|
 | 6 | Scenario: when the session moved into this repo, the app copied the scratch folder's `DESIGN.md`, `DECISIONS.md` and scratch plan in as untracked files; identical originals stay in the session's folder, one names the character, and they make `make check` fail. What does Dan expect? | Remove the three copies from the repo; the originals stay in the session's folder, and their content already lives on this page, in the spec and in the plan. Not chosen: moving them to a folder outside the repo, or leaving them untracked | none given: he chose the recommended option |
+| 7 | Scenario: version B hangs from its loop on Dan's bag strap. The head weighs about three times the body (111 g against 38 g printed solid), so with the loop low on the back of the shell (10 mm up, the holder's centre of mass about 47 mm up with a ball in it) it swings head-down. What does Dan expect? | B's loop moves up to the back of the head, above the centre of mass: the shell rests against the bag and the bunny hangs upright, face out; a test holds each loop above the centre of mass. This changes answer 1's "a loop on the back of the body" to the back of the head. Not chosen: keeping the loop low and saying it hangs head-down, or dropping version B | none given: he chose the recommended option |
 
 ## Decided without Dan
 
