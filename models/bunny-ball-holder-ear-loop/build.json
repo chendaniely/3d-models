@@ -1,0 +1,16 @@
+{
+  "design": "bunny-ball-holder-ear-loop.sc",
+  "sha256": "9006c57ddb3cf8e0e8ecddd5fb91a98ba0a70d0d46bf12b207252c89855ac542",
+  "sizes": {
+    "73 mm": {
+      "ball_d": "73 mm"
+    }
+  },
+  "solidcraft_cli": "solidcraft-cli 0.63.0",
+  "built": {
+    "bunny-ball-holder-ear-loop.stl": "4ed604e76b9c68521c9febcd9f5cf40bd5749dfbf1830e1ac8cced65c8803ca7",
+    "bunny-ball-holder-ear-loop.png": "e0959ac2f93dc2c294b9a5dd24a9331b0f5a6f8b3daa8c0d5bb64fda8f023a91",
+    "bunny-ball-holder-ear-loop.eval.json": "6f9adfe133bafa388d525e1d093af685ee7a4a3e292f2d3a7ec401e9913115a1",
+    "bunny-ball-holder-ear-loop-73mm.stl": "0480c70f99281d8b393fba6e024e42541a0c26cc38426c2d54128350fa724786"
+  }
+}

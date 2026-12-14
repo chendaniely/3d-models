@@ -11,6 +11,7 @@ flowchart LR
   railparts["the grow-light rail's five parts<br/>Phase 2"]
   railup["the rail look- and load-tested, and installed<br/>paused, in no phase yet"]
   gauges["two dowel gauges for the store:<br/>a taper card and a hole grid<br/>Phase 2"]
+  bunny["a bunny ball holder that carries a pickleball,<br/>a loop behind its ears or on its head's back<br/>Phase 3"]
 
   design --> build --> built
   built --> ci
@@ -20,6 +21,7 @@ flowchart LR
   gallery --> pages
   built --> railparts -.-> railup
   built --> gauges
+  built --> bunny
 
   classDef planned stroke-dasharray: 5 5
   class railup planned

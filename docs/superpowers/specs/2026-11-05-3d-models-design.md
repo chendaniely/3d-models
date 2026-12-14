@@ -1,6 +1,6 @@
 # 3d-models: design spec
 
-**Status:** spec approved 2026-11-05 · Phase 1 merged 746ce34 2026-11-05 · revised 2026-11-06 for the rail (Phase 2 Q&A 1 to 5), approved 2026-11-06 (Phase 2 Q&A 6) · Phase 2 on `phase-2`, its start merged to `main` (#2, `7b53336`), and the rail's parts at placeholder sizes (#3, `20c359f`) · two store gauges built (Phase 2 Q&A 11, Task 9), trimmed to share a plate, their numbers raised for a second colour (Q&A 12 to 14) · the lamp paused at Task 10, Phase 2 ending without it (Q&A 15) · Phase 2 merged `34d216e` 2026-11-09 (#4)
+**Status:** spec approved 2026-11-05 · Phase 1 merged 746ce34 2026-11-05 · revised 2026-11-06 for the rail (Phase 2 Q&A 1 to 5), approved 2026-11-06 (Phase 2 Q&A 6) · Phase 2 on `phase-2`, its start merged to `main` (#2, `7b53336`), and the rail's parts at placeholder sizes (#3, `20c359f`) · two store gauges built (Phase 2 Q&A 11, Task 9), trimmed to share a plate, their numbers raised for a second colour (Q&A 12 to 14) · the lamp paused at Task 10, Phase 2 ending without it (Q&A 15) · Phase 2 merged `34d216e` 2026-11-09 (#4) · revised 2026-12-13 for Phase 3, the bunny ball holder, on `phase-3` (Phase 3 Q&A 1 to 5), and after its start council (Q&A 6 to 8) · Phase 3's Task 1 closed: both versions built · PR open (#9)
 
 Kickoff's answers, with Dan's reasons in his words, are on the
 [Q&A page](2026-11-05-3d-models-qa.md); the feasibility numbers behind the sconce are in the
@@ -68,7 +68,8 @@ the rail holds the light, out of the way, and looks like it belongs in the room.
 
 ## How it's made
 
-- **SolidCraft 0.30.1** designs every model. Agents build models headless with `solidcraft-cli`
+- **SolidCraft** designs every model: 0.30.1 for Phases 1 and 2, 0.63.0 from Phase 3, whose designs
+  an older version may refuse (Phase 3, decided without Dan 7). Agents build models headless with `solidcraft-cli`
   from a command script, then save the design; Dan opens the same `.sc` in the app (D3).
 - **Designs are saved as plain-text JSON `.sc` files** (`file.save_as` with `format: json`,
   `cache: false`): a few KB each, readable in a diff, and scanned for leaks like any text (D2).
@@ -104,6 +105,7 @@ scripts/models.py     build | check
 scripts/privacy.py    check | strip: image metadata, unreadable formats, home-folder paths
 scripts/offsite.py    the built site checked: it loads nothing from another host
 scripts/gauges.py     the two gauges' design scripts: the card's ticks are worked out here
+scripts/bunny.py      the bunny ball holder's design scripts, both versions, and its overlap check
 scripts/sitedocs.py   the design docs copied into the site, Quarto's syntax escaped
 scripts/gallery.py    the model pages
 website/              the Quarto site; website/superpowers/ and website/models/ are generated
@@ -118,6 +120,7 @@ tests/                pytest
 | `make models-check` | fails, naming each model, when a build is missing or stale, or the model is invalid: a folder name that can't be a URL, no design or a misnamed one, a `model.yml` or sizes it can't read, sizes giving one file name or none, a size changing a parameter the design hasn't |
 | `make privacy` | fails, naming each file, on image metadata (a chunk the picture doesn't need, or bytes after its end, included), a photo format it can't read inside, or a home-folder path, in anything git would commit and in every file the history holds; fails in a shallow clone; `make strip` fixes an image |
 | `make strip FILES=…` | rewrites each JPEG, PNG or WebP named upright, with no metadata but its colour profile; then you look at it |
+| `make bunny-check` | SolidCraft's interference check on the bunny ball holder's two designs at 74 and 73 mm, with a test ball and a 5 mm rod through each loop (needs SolidCraft) |
 | `make leaks` | gitleaks over every commit, merges included |
 | `make test`, `make test-utc`, `make lint` | pytest; pytest under `TZ=UTC`; ruff check and format check |
 | `make docs` | copies the docs, writes the model pages, renders the site, fails on an unresolved link or anything it loads from another host, runs lychee where installed |
@@ -144,6 +147,7 @@ Changelog, and How we work (`AGENTS.md`). Diagrams by link only:
 |---|---|---|
 | 1: the repo and the first models | the pipeline from design to gallery, guarded by CI, with the coupon and the sconce's parts designed | the live site turns the coupon, the wall block and the cord clamp in 3D and downloads each in three sizes; CI runs every check |
 | 2: the grow-light rail | two gauges to read the dowels at the store, then the rail's parts designed from Dan's answers, sized to his measurements, judged by eye, proven by a load test at 24 inches, and installed | cut short (Phase 2 Q&A 15): the gauges built, the rail's parts on the gallery at placeholder sizes, Phase 1's wall block and cord clamp marked superseded; the rail and the light on the wall after a passed load test wait in Later |
+| 3: the bunny ball holder | a round bunny that holds a pickleball, in two versions, A with a keyring loop behind its ears and B with one on the back of its head (Phase 3 Q&A 1 and 7), on the gallery as it is (Q&A 8) | both on the live gallery, each with STLs for a 74 mm outdoor ball and a 73 mm indoor one; Dan's print and his balls in it wait in Later (S43) |
 
 ### The rail's design calls
 
@@ -207,6 +211,33 @@ replace it.
 - **Phase 1's wall block and cord clamp** (Q&A 4): kept in the repo, their status `superseded`,
   their pages pointing at the rail's parts.
 
+### The bunny ball holder's design calls
+
+Dan asked for his own version of a print he saw: a round white bunny holding a pickleball in its
+body (Phase 3 Q&A, its opening). His answers are marked with their number; every other call is the
+agent's, logged on the Phase 3 Q&A page as "decided without Dan".
+
+- **Two versions** (Q&A 1 and 7): `bunny-ball-holder-ear-loop`, its keyring loop behind the ears,
+  and `bunny-ball-holder-back-loop`, its loop on the back of the head; one generator,
+  `scripts/bunny.py`, writes both designs (decided without Dan 2).
+- **The ball** (decided without Dan 1 and 8): saved for a 74 mm outdoor ball, with a 73 mm size for
+  an indoor one. The shell's inside is `ball_gap` 0.15 mm clear of the ball, so it can't rattle,
+  and its rim reaches 6.5 mm below the ball's equator: a closed hoop 0.4 to 1.2 mm narrower than
+  the ball, bevelled 0.5 mm as a lead-in, so the ball snaps in. A round window in front, its bottom
+  3.5 mm above the rim, shows the ball (decided without Dan 9).
+- **The parts** (decided without Dan 3): the body (the shell, two stubby arms whose tips stand on
+  the plate as feet, a neck with a peg), the head (a squashed sphere with two ears leaning out and
+  the loop, cut flat underneath round a socket), and three inlays for the eyes and the X mouth,
+  sunk 0.8 mm (decided without Dan 4 and 10). The socket is 0.15 mm wider than the peg on each
+  side and 0.5 mm deeper, for glue; its mouth and the peg's tip are bevelled 0.5 mm.
+- **The loops:** a ring with a 6 mm hole, sunk at least 2 mm into the head and above the holder's
+  centre of mass, so it hangs upright, and a 5 mm keyring or a small carabiner goes through.
+- **PETG** (decided without Dan 5); the head on its flat bottom and the body on its rim, with tree
+  supports, a brim and elephant's-foot compensation; the notes give one-colour and AMS routes
+  through the slicer (decided without Dan 11).
+- **Original shapes and sizes** (decided without Dan 6), published as they are, X mouth and all
+  (Q&A 8).
+
 ## Scenarios
 
 | ID | Situation | Expected | Phase and task | Proof | Status |
@@ -230,6 +261,10 @@ replace it.
 | S31 | a visitor opens any page of the site | their browser fetches nothing from another host: no web font, script or style sheet | Phase 2, Task 1 | `tests/test_offsite.py`; `make docs` | built |
 | S33 | Dan slides the taper card along a dowel from 1/2 to 2 inches until it touches both sides of a window | the tick there reads its diameter in millimetres, to about 0.1 mm between ticks 0.5 mm apart, and its inch size on the other side; a coin of known size checks the card; the card fits a 256 mm plate, with the grid's 1-inch tile beside it (Phase 2 Q&A 12); its ticks and numbers stand on its top, so one filament change prints them in a second colour (Q&A 13) | Phase 2, Task 9 | `tests/test_dowel_taper_card.py`; Dan's coin check, not yet done (Later, S38) | built; coin check pending |
 | S34 | Dan pushes a dowel into the hole-grid tile for its size, the smallest hole first | the first hole it goes through gives its diameter to 0.2 mm, from 0.6 mm under its size to 0.4 mm over, each hole marked with its own in raised numbers, a second colour if Dan likes (Phase 2 Q&A 13); a tile for every 1/8 inch from 1/2 to 2, each on a 256 mm plate | Phase 2, Task 9 | `tests/test_dowel_hole_grid.py` | built |
+| S39 | Dan pushes a 74 mm outdoor ball up into the holder's shell, or a 73 mm indoor ball into the 73 mm size | it snaps past the rim, a closed hoop 0.4 to 1.2 mm narrower than the ball, and sits 0.15 mm clear inside, dropping at most 1.5 mm before it rests on the rim; nothing of either version touches the ball | Phase 3, Task 1 | `tests/test_bunny_ball_holder.py`, on the built STLs at both sizes; `make bunny-check`, SolidCraft's interference check | built |
+| S40 | Dan glues the printed head onto the body | the peg goes into the socket with 0.15 mm on each side and 0.5 mm to spare at the bottom; the head stands on its flat bottom, which covers the neck | Phase 3, Task 1 | `tests/test_bunny_ball_holder.py`; `make bunny-check`, no overlap between the peg and the socket | built |
+| S41 | Dan clips a keyring or a small carabiner through the loop and hangs the holder on his bag | a 5 mm wire goes through the 6 mm hole without touching the head, behind the ears (A) or off the back of the head (B); the loop is one body with the head, sunk at least 2 mm and above the holder's centre of mass, so it hangs upright: A free, the ball underneath; B on a bag, the shell resting against it (argued from the build's centre of mass and shape, not tested; S43 tries it) | Phase 3, Task 1 | `tests/test_bunny_ball_holder.py`; `make bunny-check`, a 5 mm rod through each loop | built |
+| S42 | Dan colours the face | the eyes and the X mouth are sunk 0.8 mm for a paint pen, and three inlays fill them exactly for a second colour | Phase 3, Task 1 | `tests/test_bunny_ball_holder.py`; `make bunny-check`, the inlays filling their recesses with no overlap | built |
 
 ### Later
 
@@ -254,6 +289,9 @@ replace it.
 | S36 | a page uses something Quarto doesn't write: an iframe's `srcdoc`, a URL a browser normalises, a script's `fetch` or an import map | `scripts/offsite.py` reads it too | optional | none can come from Quarto's output today, and the phase end's look at the browser's network log covers them |
 | S37 | someone tidies the checks and the tests | the smaller findings from Phase 2's reviews are done (the plan's Phase-end list): repeated test setup, duplicated lists in `privacy.py` and `gallery.py`, more photo suffixes, each STL's header and output checked at build, a viewer's file checked | optional | each is a nicety or a judgement call, and none has bitten |
 | S38 | the gauges come off the printer | the ticks and numbers read clearly, and a coin of known size reads true on the card | optional | Dan's print is running; the coin check was Task 10's, paused with the lamp |
+| S43 | Dan prints a bunny ball holder (its rim alone first, to try the snap) and pushes his own balls in | the ball snaps in and stays put on a bouncing bag, the head glues on, and the face reads | optional | needs Dan's printer and his balls; `status` turns `printed` after |
+| S44 | the next generated model is added | the generators share one helper (`P`, `cmd`, `save`, the git directory) and one `make` target writes and saves every generated design; one overlap-check target serves every model; `scripts/gauges.py` asks git for its directory; a test compares each saved design's features, not only its parameters, with its generator's; `check()` has a test with a fake CLI | optional | Phase 3's end council (simplicity 2, reliability 3, the phase-end list): worth doing when a third generator arrives |
+| S45 | a visitor tells two versions of a model apart on the Models page | a `model.yml` can choose its picture's view (the bunny's from behind, where the loops differ), and a size's download line can name what it's for ("for an indoor ball") | optional | Phase 3's end council (goal fit 4 and 5): the titles and the notes say it today |
 
 ## Open items and risks
 
@@ -285,6 +323,9 @@ replace it.
   was refused in this session; installing it locally is Dan's call (Phase 1's phase-end list).
 - **The parts are untested designs** until the look and load tests, paused with the lamp (Later:
   S11, S13); their pages say so.
+- **The bunny's likeness** (settled, Phase 3 Q&A 8): the round head, upright ears, dot eyes and X
+  mouth look like a well-known children's character, whose name the repo never uses. Asked before
+  anything on `phase-3` is pushed, Dan chose to publish both versions as they are.
 - **Prior work outside this repo:** a PythonSCAD grow-light stand from 2026-10-16 in Dan's
   `~/temp/pythonscad_lamp`; not used here, but worth a look at Phase 2's start.
 
@@ -328,3 +369,10 @@ replace it.
 - 2026-11-09: the lamp is paused: Phase 2's measuring, retuning, look test, load test and install
   move to Later, and Phase 2 ends with the gauges built and the rail's parts at placeholder sizes
   (Phase 2 Q&A 15 and decided without Dan 5).
+- 2026-12-13: Phase 3, the bunny ball holder: two versions, a loop behind the ears and a loop on
+  the back, each for a 74 mm and a 73 mm ball; worked out in a scratch folder, then moved here
+  (Phase 3 Q&A 1 to 5, decided without Dan 1 to 6).
+- 2026-12-13: after Phase 3's start council: B's loop on the back of the head, above the holder's
+  centre of mass (Q&A 7); the bunny published as it is (Q&A 8); the rim a closed hoop, the ball
+  0.15 mm clear so it can't rattle, the fits bevelled, the arms' tips on the plate, and the CLI
+  0.63.0 (decided without Dan 7 to 12).

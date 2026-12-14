@@ -1,0 +1,16 @@
+{
+  "design": "bunny-ball-holder-back-loop.sc",
+  "sha256": "a22a89ff86f236e94892e896a76cb7cb14edff22497036c35bdacc4d12c5d822",
+  "sizes": {
+    "73 mm": {
+      "ball_d": "73 mm"
+    }
+  },
+  "solidcraft_cli": "solidcraft-cli 0.63.0",
+  "built": {
+    "bunny-ball-holder-back-loop.stl": "43f8c9950517214a00855dbd1bee3f1b8d58556ba9b542419ecfa416290b5fd1",
+    "bunny-ball-holder-back-loop.png": "3a717d4049572785a92fd9a7e02d02cd85150d1f83ed061c2dd12cc90717b53e",
+    "bunny-ball-holder-back-loop.eval.json": "e059a0ecf755f21098040ea90dcae0123eb3eeca03d01fe89040d1f2726bc500",
+    "bunny-ball-holder-back-loop-73mm.stl": "805c77b2ef5c208f673e838c01d57d513ed5890d8a30f575d20b702575c3a820"
+  }
+}

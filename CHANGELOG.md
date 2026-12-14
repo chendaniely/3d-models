@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-14: Phase 3, the bunny ball holder
+
+- **A bunny that holds a pickleball,** in two versions: a keyring loop behind its ears, or on the
+  back of its head so it hangs against a bag. The ball snaps up past a closed rim and sits 0.15 mm
+  clear inside; the head glues onto a peg; the eyes and X mouth are sunk 0.8 mm for a paint pen,
+  with three inlays for a second colour. Each version has STLs for a 74 mm outdoor ball and a 73 mm
+  indoor one. They are designs, not yet printed.
+- **`make bunny-check`:** SolidCraft's interference check on both designs, at every size, with a
+  test ball and a keyring-sized rod through each loop.
+- **The model pages:** a parameter's value shows in millimetres, or an angle in degrees, whatever
+  unit its expression was typed in.
+- **SolidCraft 0.63.0** builds the bunny's designs; the models before it were built with 0.30.1.
+
 ## 2026-11-09: Phase 2, the rail's parts and the store gauges
 
 - **The rail's five parts:** wall feet, a carrier, an arm socket, an arm tip and a shade, on the

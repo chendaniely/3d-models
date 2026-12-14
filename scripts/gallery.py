@@ -12,6 +12,7 @@ settings and notes; its eval.json gives the measurements and parameters.
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import sys
 from pathlib import Path
@@ -197,12 +198,23 @@ def page(model: Model, meta: dict, evaluation: dict) -> str:
     if params:
         lines += ["## Parameters", "", "| Name | Expression | Value |", "|---|---|---|"]
         for param in params:
-            value = f"{param['value']:g} {param.get('unit', '')}".strip()
+            value = shown(param)
             lines.append(f"| `{param['name']}` | `{param['expression']}` | {value} |")
         lines.append("")
     lines += downloads(model, meta, {param["name"] for param in params})
     lines += ["## Licence", "", LICENCE, ""]
     return "\n".join(lines)
+
+
+def shown(param: dict) -> str:
+    """A parameter's value as its page shows it. eval.json gives a length in millimetres and an
+    angle in radians, whatever unit the expression was typed in."""
+    number, unit = param["value"], param.get("unit", "")
+    if unit == "deg":
+        return f"{math.degrees(number):g} deg"
+    if unit in ("", "rad"):
+        return f"{number:g} {unit}".strip()
+    return f"{number:g} mm"
 
 
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:

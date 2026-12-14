@@ -23,8 +23,9 @@ Through the `Makefile` (`make help`): `make hooks`, `make check`, `make test`, `
 command anyone runs more than once becomes a target. This project adds `make models` (rebuild each
 changed design; needs SolidCraft), `make models-check`, `make privacy` (image metadata,
 unreadable photo formats, home-folder paths, in the history too) and `make strip FILES=…` (a
-photo's metadata removed, before it's staged); `make check` runs all but `make models`, which CI
-can't, and `make strip`, which rewrites files.
+photo's metadata removed, before it's staged) and `make bunny-check` (the bunny ball holder's
+overlap check; needs SolidCraft); `make check` runs all but `make models` and `make bunny-check`,
+which CI can't, and `make strip`, which rewrites files.
 
 ## Resume
 

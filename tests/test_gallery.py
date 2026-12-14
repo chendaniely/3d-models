@@ -260,3 +260,19 @@ def test_write_names_a_missing_built_file_and_keeps_the_old_pages(
     assert gallery.main([], root=repo) == 1
     assert f"gallery: models/hook: no {missing}; run make models" in capsys.readouterr().err
     assert old.exists()
+
+
+def test_an_angle_parameter_shows_in_degrees(repo: Path) -> None:
+    folder = add_model(repo)
+    tilt = {"name": "tilt", "expression": "10 deg", "unit": "deg", "value": 0.17453292519943295}
+    evaluation = EVAL | {"params": [*EVAL["params"], tilt]}  # eval.json gives angles in radians
+    (folder / "hook.eval.json").write_text(json.dumps(evaluation), encoding="utf-8")
+    assert "| `tilt` | `10 deg` | 10 deg |" in page(repo)
+
+
+def test_a_length_typed_in_another_unit_shows_in_millimetres(repo: Path) -> None:
+    folder = add_model(repo)
+    reach = {"name": "reach", "expression": "0.75 in", "unit": "in", "value": 19.05}
+    evaluation = EVAL | {"params": [*EVAL["params"], reach]}  # eval.json gives lengths in mm
+    (folder / "hook.eval.json").write_text(json.dumps(evaluation), encoding="utf-8")
+    assert "| `reach` | `0.75 in` | 19.05 mm |" in page(repo)

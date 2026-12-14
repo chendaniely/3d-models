@@ -15,7 +15,9 @@ download.
 **Status:** Phases 1 and 2 have merged and the gallery is live, with the fit-test coupon, two gauges
 that read a dowel's real diameter (a taper card and a hole grid), and the rail's five parts. Those
 five are designs at placeholder sizes, not yet printed or load-tested: printing, testing and
-installing the rail are paused (Phase 2 Q&A 15). Next come new parts, by *Adding a model* below.
+installing the rail are paused (Phase 2 Q&A 15). Phase 3 adds a bunny that holds a pickleball,
+in two versions, a keyring loop behind its ears or on the back of its head, designed but not yet
+printed. Next come new parts, by *Adding a model* below.
 
 ## Using a model
 
@@ -30,15 +32,17 @@ included.
 Every command is a `make` target; `make help` lists them.
 
 ```bash
-make help     # list the targets
-make models   # rebuild each changed design's STL, picture and measurements (needs SolidCraft)
-make check    # everything CI runs: tests, lint, the model and privacy checks, the leak scan, the site
-make docs     # render the site into website/_site
+make help         # list the targets
+make models       # rebuild each changed design's STL, picture and measurements (needs SolidCraft)
+make bunny-check  # the bunny ball holder's overlap check at both ball sizes (needs SolidCraft)
+make check        # everything CI runs: tests, lint, the model and privacy checks, the leak scan, the site
+make docs         # render the site into website/_site
 ```
 
 You need [uv](https://docs.astral.sh/uv/), [Quarto](https://quarto.org/) 1.11.6,
 [gitleaks](https://github.com/gitleaks/gitleaks) and, for `make models`, SolidCraft's
-`solidcraft-cli` 0.30.1.
+`solidcraft-cli` 0.63.0: the bunny ball holder's designs need it, though the models before it
+were built with 0.30.1.
 
 ## Adding a model
 
