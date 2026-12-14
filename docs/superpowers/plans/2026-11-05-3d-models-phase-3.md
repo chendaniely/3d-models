@@ -28,7 +28,7 @@ to the spec from the measurements and the built STLs at both sizes; `uv run scri
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Task 1: the bunny ball holder, both versions, open.
+**Now:** Phase end, step 1: the final whole-branch review.
 
 ***
 
@@ -61,6 +61,23 @@ to the spec from the measurements and the built STLs at both sizes; `uv run scri
 
 ### Task 1: The bunny ball holder, both versions
 
+> **Built differently** (closed 2026-12-14; commits `e9e8b2d`, `c1aa296`): the review's small
+> fixes, after the listing below: the interference check is `make bunny-check`, as `AGENTS.md`'s
+> *Commands* asks, listed in the README; `scripts/bunny.py` runs the CLI that `SOLIDCRAFT_CLI`
+> names and asks git for its directory with `check=True`; the window's comment says 3.5 mm; the
+> tests also compare each saved design's parameter comments with the generator's, read the 73 mm
+> STLs in the closed-hoop test at the spec's 3.5 mm, and test `cli()` and `git_dir()`; `bunny` is
+> first-party in `pyproject.toml`. The listing stays as planned.
+
+**Ruling:** the peg's play (0.1 to 0.3 mm), the glue room (0.3 mm or more) and the inlays' depth
+(within 15%) are held by ranges, not S40's and S42's exact 0.15, 0.5 and 0.8 mm, so S43 can tune
+`peg_play` without a test change; the build is exact. If wrong: a drift inside the range goes
+unseen until a print.
+
+**Ruling:** the no-touch test reads the STL's corners, which sit on the true surface; its flat
+facets sag up to 0.026 mm inwards, so the ball has about 0.124 mm in the mesh against the design's
+0.15. `make bunny-check` checks the exact solids. If wrong: nothing, at that size.
+
 **Tier:** 2 · **Scenarios:** S39, S40, S41, S42
 
 **Files:**
@@ -76,8 +93,8 @@ to the spec from the measurements and the built STLs at both sizes; `uv run scri
   `Mouth inlay`, with the parameters `scripts/bunny.py` names (`ball_d`, `ball_gap`, `grip`,
   `peg_play`, `recess`, `loop_R`, `loop_y`, `loop_z`, and the rest); `bunny.design(slug)`.
 
-- [ ] **Step 0: Record the base:** `git rev-parse HEAD > "$(git rev-parse --git-dir)/TASK_BASE"`.
-- [ ] **Step 1: Write the failing test,** `tests/test_bunny_ball_holder.py`:
+- [x] **Step 0: Record the base:** `git rev-parse HEAD > "$(git rev-parse --git-dir)/TASK_BASE"`.
+- [x] **Step 1: Write the failing test,** `tests/test_bunny_ball_holder.py`:
 
 ```python
 """The bunny ball holder (S39 to S42): a pickleball snaps up past a closed rim into a round shell,
@@ -281,11 +298,11 @@ def test_the_saved_design_is_the_generators(model: models.Model) -> None:
     assert [(s["name"], s["expr"]) for s in saved] == [(m["name"], m["expression"]) for m in made]
 ```
 
-- [ ] **Step 2: Run it; watch it fail.** `make test`. Expected: the new tests fail, each for a
+- [x] **Step 2: Run it; watch it fail.** `make test`. Expected: the new tests fail, each for a
   missing model (`FileNotFoundError` for its eval.json) or, over a build from before the council,
   for the council's findings (no `ball_gap`, an open rim, B's loop below the centre of mass, the
   arms off the plate, the notes' numbers); the rest pass.
-- [ ] **Step 3: Write the generator,** `scripts/bunny.py`:
+- [x] **Step 3: Write the generator,** `scripts/bunny.py`:
 
 ```python
 # /// script
@@ -689,7 +706,7 @@ if __name__ == "__main__":
         print(out, len(cmds))
 ```
 
-- [ ] **Step 4: Write each model's `model.yml`.** `models/bunny-ball-holder-ear-loop/model.yml`:
+- [x] **Step 4: Write each model's `model.yml`.** `models/bunny-ball-holder-ear-loop/model.yml`:
 
 ```yaml
 title: Bunny ball holder, loop behind the ears
@@ -774,13 +791,13 @@ notes: |
   drill.
 ```
 
-- [ ] **Step 5: Build the designs.** `uv run scripts/bunny.py .`, then `solidcraft-cli run
+- [x] **Step 5: Build the designs.** `uv run scripts/bunny.py .`, then `solidcraft-cli run
   .git/bunny-ball-holder-ear-loop-script.json` and `solidcraft-cli run
   .git/bunny-ball-holder-back-loop-script.json` (each saves its `.sc`), then `make models`.
   Expected: `2 built`. Then `uv run scripts/bunny.py . --check`. Expected, for each version at 74
   and 73 mm: `bodies 7 overlaps [] unchecked []`.
-- [ ] **Step 6: Run the checks; they pass.** `make test`, then `make check`.
-- [ ] **Step 7: Commit.** Write the message to a file:
+- [x] **Step 6: Run the checks; they pass.** `make test`, then `make check`.
+- [x] **Step 7: Commit.** Write the message to a file:
 
 ```text
 feat(models): 🤖 the bunny ball holder, a loop behind the ears or on the back of the head
@@ -805,7 +822,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
   `git add scripts/bunny.py tests/test_bunny_ball_holder.py models/bunny-ball-holder-ear-loop
   models/bunny-ball-holder-back-loop`, `git commit -F <file>`, `git log -1 --format='%(trailers)'`.
   Nothing is pushed (*Global Constraints*).
-- [ ] **Step 8: Review, look forward, close.** Tier 2: Matt's `code-review`, two axes in two
+- [x] **Step 8: Review, look forward, close.** Tier 2: Matt's `code-review`, two axes in two
   subagents, from the base; fix Critical and Important; at most one re-review. No later task
   consumes this one's names but the phase end. Docs: S39 to S42 `built` in the spec, the README's
   status names the bunny. The close, from `docs/agents/close-task.txt`:
@@ -855,3 +872,8 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
 | Source | Severity | File | Item | Status |
 |---|---|---|---|---|
 | Phase start, reliability 9 | Minor | `scripts/gauges.py` | It writes its scripts to `<root>/.git/`, which is a file in a git worktree; `scripts/bunny.py` asks `git rev-parse --git-dir` | open |
+| Task 1, Standards 3 | Minor | `scripts/bunny.py` | `check()` and the `__main__` block have no tests: `conftest.fake_cli` can't answer `--results` | open |
+| Task 1, Standards 5 and 6 | Minor | `scripts/bunny.py` | The version is chosen by comparing the slug in three places (`design()`, `head()`, `check()`'s rods); `loop()`'s `translate` never varies; one table of the two versions would do | open |
+| Task 1, Standards 7 and 9 | Minor | `scripts/bunny.py` | `neck_top` is worked out twice in Python, and nine constants are assigned by position in one tuple | open |
+| Task 1, Standards 8 | Minor | `scripts/bunny.py` | `SIZES` holds every parameter, its name clashing with `model.yml`'s `sizes:` and the test's `SIZES` | open |
+| Task 1, Standards 10 and 11 | Minor | `tests/test_bunny_ball_holder.py` | `vertices()` repeats `conftest.stl_extents`'s parsing, and `INLAYS` copies `bunny.INLAYS` | open |
