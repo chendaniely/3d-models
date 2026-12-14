@@ -28,7 +28,7 @@ SolidCraft's interference check on both designs.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Phase end, step 8: the PR (#9), open; it merges once CI is green (Q&A 12).
+**Now:** Phase 3 merged (#9), its live pages checked. No phase is planned; S43 to S45 wait in Later.
 
 ***
 
@@ -895,11 +895,13 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
 - [x] **6. The retro** (`…-phase-3-retro.md`, with its Design-page line): next phase, Tier 2 with
   one reviewer under both headings
 - [x] **7. The changelog and status**
-- [ ] **8. The PR:** `chore(repo): 🤖 merge Phase 3: the bunny ball holder (#N)`; it adds the
+- [x] **8. The PR:** `chore(repo): 🤖 merge Phase 3: the bunny ball holder (#N)`; it adds the
   two models' STL and PNG files, which no scan can read, so the push waits for Dan's look at each
   by name
-- [ ] **9. After the merge:** both pages are live, their viewers load, and the live site loads
-  nothing from another host
+- [x] **9. After the merge:** both pages are live, their viewers load, and the live site loads
+  nothing from another host: checked 2026-12-14 in the app's browser (Claude in Chrome wasn't
+  connected), the two pages, their ten files and the Models page, every request to
+  `chendaniely.github.io`, no console errors
 
 ***
 
