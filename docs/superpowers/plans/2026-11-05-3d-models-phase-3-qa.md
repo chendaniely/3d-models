@@ -1,0 +1,52 @@
+# 3d-models Phase 3: questions and answers
+
+Questions that came up in Phase 3, each with Dan's answer in his words. Phase 2's are on
+[Phase 2's Q&A page](2026-11-05-3d-models-phase-2-qa.md), kickoff's on the
+[kickoff Q&A page](../specs/2026-11-05-3d-models-qa.md).
+
+## The bunny ball holder (2026-12-13)
+
+Dan shared a photo of someone else's print, a round white bunny that holds a neon-green pickleball
+in its body, and asked, in his words: "i'm looking for this 3d file for a pickelball holder". The
+nearest match found was a paid listing on another site, which couldn't be opened past its bot
+check. He then asked for a design of his own: "you have an mcp to cadcraft, can you design a 3d
+print model?" It was worked out in a scratch folder (a short design, its decisions and a four-task
+plan), until he asked: "let's move this model and proccess into my
+https://github.com/chendaniely/3d-models repo". This page, the spec's Phase 3 rows and Phase 3's
+plan carry that work here; the photo stays out of the repo, since the print in it isn't his.
+
+The batch, as it was asked: (1) how the holder attaches; (2) which balls it grips. Questions 3 to 5
+are Dan's instructions, recorded as answers.
+
+| # | Question | Answer | Dan's reason, in his words |
+|---|---|---|---|
+| 1 | Scenario: Dan is heading to the court with the holder on his bag. How should it attach? | Both: version A with a loop between the ears (behind them, seen from the front), so it hangs upright with the ball underneath, and version B with a loop on the back of the body, so it hangs flat against the bag. Not chosen: a loop between the ears alone (the recommended option), a loop on the back alone, or no loop | "let's build A and B" |
+| 2 | Scenario: Dan snaps a ball into the holder and walks to the court with it bouncing on his bag. Which balls should it grip firmly? | Not answered: Dan sent his next message instead. Decided without Dan 1, below | none given |
+| 3 | Dan's instruction, after CADCraft turned out to draw in 2D only and its CLI wasn't installed: which tool builds it? | SolidCraft 0.30.1, through `solidcraft-cli`, as every model here is; its MCP server stays unregistered for now | "Yes, use the CLI" |
+| 4 | Dan's instruction: how the plan runs | Inline, in the session (superpowers:executing-plans), with one fresh review of the whole branch at the end | "Native, build it here" |
+| 5 | Dan's instruction: where the work lives | This repo, as Phase 3, by its rules (`AGENTS.md`) | "let's move this model and proccess into my https://github.com/chendaniely/3d-models repo" |
+
+## Decided without Dan
+
+The mode is fully vibed, so each call below is the agent's, made on the evidence named, for Dan to
+overrule.
+
+1. **The ball fit** (question 2 unanswered): the holder is saved for a 74 mm outdoor ball, like the
+   one in Dan's photo, and lists a 73 mm size for an indoor ball; `ball_d` changes both. If wrong:
+   a ball of another size rattles or won't go in, until `ball_d` is changed and exported again.
+2. **Two models, one per version:** `bunny-ball-holder-ear-loop` and
+   `bunny-ball-holder-back-loop`, since a model here is one design in one folder
+   (`scripts/models.py`). One generator, `scripts/bunny.py`, writes both designs' command scripts,
+   as `scripts/gauges.py` does the gauges' (Phase 2, decided without Dan 6). If wrong: two pages
+   where one would do.
+3. **Two printed parts and a peg:** the head prints on its flat bottom and glues onto a peg on the
+   body's neck, so neither part needs printing upside down. If wrong: a glued joint where one print
+   would have held.
+4. **The face sunk 0.8 mm,** for a paint pen, with the three inlays as bodies for a second colour
+   on an AMS. If wrong: recesses too shallow to see, or a face better embossed.
+5. **PETG,** since the shell's rim flexes each time a ball snaps past it. If wrong: PLA would do for
+   a holder that rarely changes balls.
+6. **An original design, not a copy:** the shapes (a squashed sphere for the head, stretched spheres
+   for the ears, a sphere's shell for the body) and every size are this repo's own; no file of the
+   photo's print or the paid listing is used. Its likeness to a well-known children's character is
+   for Dan to judge before it's published (the spec's *Open items*).
