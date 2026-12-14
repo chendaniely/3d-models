@@ -268,3 +268,11 @@ def test_an_angle_parameter_shows_in_degrees(repo: Path) -> None:
     evaluation = EVAL | {"params": [*EVAL["params"], tilt]}  # eval.json gives angles in radians
     (folder / "hook.eval.json").write_text(json.dumps(evaluation), encoding="utf-8")
     assert "| `tilt` | `10 deg` | 10 deg |" in page(repo)
+
+
+def test_a_length_typed_in_another_unit_shows_in_millimetres(repo: Path) -> None:
+    folder = add_model(repo)
+    reach = {"name": "reach", "expression": "0.75 in", "unit": "in", "value": 19.05}
+    evaluation = EVAL | {"params": [*EVAL["params"], reach]}  # eval.json gives lengths in mm
+    (folder / "hook.eval.json").write_text(json.dumps(evaluation), encoding="utf-8")
+    assert "| `reach` | `0.75 in` | 19.05 mm |" in page(repo)

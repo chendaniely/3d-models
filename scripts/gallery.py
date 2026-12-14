@@ -198,15 +198,23 @@ def page(model: Model, meta: dict, evaluation: dict) -> str:
     if params:
         lines += ["## Parameters", "", "| Name | Expression | Value |", "|---|---|---|"]
         for param in params:
-            number = param["value"]
-            if param.get("unit") == "deg":  # eval.json gives an angle's value in radians
-                number = math.degrees(number)
-            value = f"{number:g} {param.get('unit', '')}".strip()
+            value = shown(param)
             lines.append(f"| `{param['name']}` | `{param['expression']}` | {value} |")
         lines.append("")
     lines += downloads(model, meta, {param["name"] for param in params})
     lines += ["## Licence", "", LICENCE, ""]
     return "\n".join(lines)
+
+
+def shown(param: dict) -> str:
+    """A parameter's value as its page shows it. eval.json gives a length in millimetres and an
+    angle in radians, whatever unit the expression was typed in."""
+    number, unit = param["value"], param.get("unit", "")
+    if unit == "deg":
+        return f"{math.degrees(number):g} deg"
+    if unit in ("", "rad"):
+        return f"{number:g} {unit}".strip()
+    return f"{number:g} mm"
 
 
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
