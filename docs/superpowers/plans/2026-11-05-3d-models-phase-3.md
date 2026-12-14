@@ -20,8 +20,8 @@ two versions, a keyring loop behind the ears (A) and one on the back of the head
 script to the git directory, as `scripts/gauges.py` does the gauges'; `solidcraft-cli run` saves
 each design as `models/<slug>/<slug>.sc`, every size a parameter, and Phase 1's `make models`
 builds its STLs, picture and measurements. A test holds the fit, the joint, the loops and the face
-to the spec from the measurements and the built STLs at both sizes; `uv run scripts/bunny.py .
---check` runs SolidCraft's interference check on both designs.
+to the spec from the measurements and the built STLs at both sizes; `make bunny-check` runs
+SolidCraft's interference check on both designs.
 
 **Tech Stack:** Phase 1's pipeline (Python 3.12 under uv, Quarto 1.11.6) with solidcraft-cli
 0.63.0 (decided without Dan 7); PETG; a 74 mm outdoor pickleball, or a 73 mm indoor one.

@@ -9,7 +9,7 @@ by solidcraft-cli, saves models/<slug>/<slug>.sc. Then `make models` builds them
     make bunny-check                     each saved design at 74 and 73 mm, with a test ball and
                                          a 5 mm rod through its loop: SolidCraft's interference
                                          check must find no overlap (needs SolidCraft; it runs
-                                         `uv run scripts/bunny.py . --check`)
+                                         this script with `. --check`)
 
 SOLIDCRAFT_CLI names the CLI to run (default: solidcraft-cli), as for scripts/models.py.
 

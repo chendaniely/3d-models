@@ -32,11 +32,11 @@ included.
 Every command is a `make` target; `make help` lists them.
 
 ```bash
-make help     # list the targets
-make models   # rebuild each changed design's STL, picture and measurements (needs SolidCraft)
+make help         # list the targets
+make models       # rebuild each changed design's STL, picture and measurements (needs SolidCraft)
 make bunny-check  # the bunny ball holder's overlap check at both ball sizes (needs SolidCraft)
-make check    # everything CI runs: tests, lint, the model and privacy checks, the leak scan, the site
-make docs     # render the site into website/_site
+make check        # everything CI runs: tests, lint, the model and privacy checks, the leak scan, the site
+make docs         # render the site into website/_site
 ```
 
 You need [uv](https://docs.astral.sh/uv/), [Quarto](https://quarto.org/) 1.11.6,

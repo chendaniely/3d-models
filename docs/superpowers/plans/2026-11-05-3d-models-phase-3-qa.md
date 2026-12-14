@@ -62,7 +62,8 @@ overrule.
 6. **An original design, not a copy:** the shapes (a squashed sphere for the head, stretched spheres
    for the ears, a sphere's shell for the body) and every size are this repo's own; no file of the
    photo's print or the paid listing is used. Its likeness to a well-known children's character is
-   for Dan to judge before it's published (the spec's *Open items*).
+   for Dan to judge before it's published (the spec's *Open items*). Settled: he chose to publish it
+   as it is (Q&A 8).
 7. **The CLI as installed, 0.63.0:** the bunny's designs are saved by solidcraft-cli 0.63.0 in its
    newer format (`solidcraft/90`), which 0.30.1, the version the earlier models were built with,
    may refuse; the README and the spec say so (the start council). If wrong: someone on 0.30.1
@@ -81,6 +82,7 @@ overrule.
 11. **Two routes through the slicer** (goal fit 3): one colour, split to objects and delete the
     inlays; an AMS, split to parts, delete the body, and import the STL again for the body. If
     wrong: a slicer whose menus differ needs its own words.
-12. **The interference check as a command:** `uv run scripts/bunny.py . --check` runs it on both
+12. **The interference check as a command:** `uv run scripts/bunny.py . --check` (since Task 1's
+    review, `make bunny-check`) runs it on both
     saved designs at both sizes, needing SolidCraft as `make models` does; the tests read the built
     STLs, so CI holds the fit without it (goal fit 5).
