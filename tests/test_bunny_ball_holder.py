@@ -195,3 +195,10 @@ def test_the_generator_refuses_a_folder_that_is_not_a_git_repo(
     monkeypatch.delenv("GIT_WORK_TREE", raising=False)
     with pytest.raises(subprocess.CalledProcessError):
         bunny.git_dir(tmp_path)  # not into the folder itself, where its scripts would be committed
+
+
+def test_the_two_versions_print_alike_and_differ_only_in_their_loop_s_notes() -> None:
+    ear, back = models.read_yml(EAR), models.read_yml(BACK)
+    assert ear["print"] == back["print"]
+    assert ear["notes"].split("\n\n")[:-1] == back["notes"].split("\n\n")[:-1]
+    assert ear["notes"].split("\n\n")[-1] != back["notes"].split("\n\n")[-1]

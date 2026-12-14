@@ -13,18 +13,24 @@ print:
   Walls: 3
   Infill: 15%
   Supports: tree supports, under the head, the ears, the loop and the arms, and inside the shell's dome
-  Plate: a brim round the body's rim, and elephant's-foot compensation on, since the rim and the head's socket print as first layers
+  Plate: a brim round the body's rim and round the head's flat bottom, and elephant's-foot compensation on, since the rim and the head's socket print as first layers
 notes: |
   A round bunny holds a pickleball in its shell, the ball showing through a round window in front.
   Push the ball up into the shell from below: the rim is a closed hoop about 0.7 mm narrower than
   the ball, bevelled so the ball starts in straight, so it snaps past and stays in, with 0.15 mm
   of room inside so it can't rattle. The STL is for a 74 mm outdoor ball; the 73 mm one is for an
-  indoor ball. If another ball sits loose or won't go in, change `ball_d` in the `.sc` to the
-  ball's own size and export again.
+  indoor ball. Balls vary by half a millimetre and aren't quite round, so measure yours across
+  several directions and take the largest; for another size, change `ball_d` in the `.sc` and
+  export again. If a ball of the right size won't go in, sand the rim's bevel, or set `grip` to
+  6 mm (the rim about 0.5 mm narrower than the ball); if it falls out, set `grip` to 7 mm (about
+  0.85 mm). To try the snap before the whole print, cut the body in the slicer and print only its
+  bottom 12 mm, the rim. With a ball in, the holder hangs rather than stands: the ball sits below
+  its feet.
 
   The head glues onto the peg on the body's neck: the socket is 0.3 mm wider than the peg and half
-  a millimetre deeper, for the glue. If the peg won't go in, sand it, or set `peg_play` to 0.25 mm
-  and export again. Print in PETG: the rim stretches as the ball goes in, where PLA may crack.
+  a millimetre deeper, for the glue. Use epoxy or a gel superglue, and hold the head facing
+  straight while it sets, since the round peg lets it turn. If the peg won't go in, sand it, or
+  set `peg_play` to 0.25 mm and export again. Print in PETG: the rim stretches as the ball goes in, where PLA may crack.
 
   The eyes and the X mouth are sunk 0.8 mm into the face. For one colour, split the STL to objects,
   delete the three small inlays, and colour the recesses with a black paint pen. For a second
@@ -33,6 +39,6 @@ notes: |
   import the STL again, split it to objects, and keep only the body.
 
   The loop stands off the back of the head, its 6 mm hole running side to side, for a keyring or a
-  small carabiner. It sits above the holder's centre of mass, so on a bag the shell rests against
-  the bag and the bunny hangs upright, face out. If the hole prints tight, clear it with a 6 mm
-  drill.
+  small carabiner. On a bag, the shell's back rests against the bag below the loop, so the bunny
+  hangs upright, face out; hung free from a strap, it tips forward. If the hole prints tight, clear
+  it with a 6 mm drill.
