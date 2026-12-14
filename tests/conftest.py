@@ -8,6 +8,7 @@ import stat
 import struct
 import subprocess
 import sys
+from functools import cache
 from pathlib import Path
 
 import pytest
@@ -109,13 +110,19 @@ def lettering(model) -> list[tuple[str, float, float, float]]:
     return found
 
 
-def stl_extents(path: Path) -> list[float]:
-    """The length, width and height of a binary STL's bounding box."""
+@cache
+def stl_vertices(path: Path) -> frozenset[tuple[float, float, float]]:
+    """Every corner of a binary STL's triangles."""
     data = path.read_bytes()
     count = struct.unpack_from("<I", data, 80)[0]
-    corners = [
+    return frozenset(
         struct.unpack_from("<3f", data, 84 + 50 * i + 12 * k)
         for i in range(count)
         for k in (1, 2, 3)
-    ]
+    )
+
+
+def stl_extents(path: Path) -> list[float]:
+    """The length, width and height of a binary STL's bounding box."""
+    corners = stl_vertices(path)
     return [max(c[axis] for c in corners) - min(c[axis] for c in corners) for axis in range(3)]

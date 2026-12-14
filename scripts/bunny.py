@@ -1,15 +1,12 @@
-# /// script
-# requires-python = ">=3.12"
-# ///
 """The bunny ball holder's designs: writes <git dir>/<slug>-script.json for the repo given as
 argv[1], one per version, the keyring loop behind the ears or on the back of the head; each, run
 by solidcraft-cli, saves models/<slug>/<slug>.sc. Then `make models` builds them.
 
-    uv run scripts/bunny.py .            then, for each:  solidcraft-cli run <the script>
-    make bunny-check                     each saved design at 74 and 73 mm, with a test ball and
-                                         a 5 mm rod through its loop: SolidCraft's interference
-                                         check must find no overlap (needs SolidCraft; it runs
-                                         this script with `. --check`)
+    uv run --frozen scripts/bunny.py .   then, for each:  solidcraft-cli run <the script>
+    make bunny-check                     each saved design as saved and at each size its model.yml
+                                         lists, with a test ball and a 5 mm rod through its loop:
+                                         SolidCraft's interference check must find no overlap
+                                         (needs SolidCraft; it runs this script with `. --check`)
 
 SOLIDCRAFT_CLI names the CLI to run (default: solidcraft-cli), as for scripts/models.py.
 
@@ -20,27 +17,28 @@ parameter of the saved design: changing ball_d (73 mm for an indoor ball) rebuil
 
 import json
 import math
-import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+import models
+
 EAR, BACK = "bunny-ball-holder-ear-loop", "bunny-ball-holder-back-loop"
 INLAYS = ("Eye R inlay", "Eye L inlay", "Mouth inlay")
 
 # The sizes the chamfers' edge picks are worked out from; each pick then follows its edge.
-BALL_D, BALL_GAP, WALL, GRIP, NECK_H, PEG_R, PEG_L, PEG_PLAY, CHAMFER = (
-    74,
-    0.15,
-    2.4,
-    6.5,
-    4,
-    4,
-    6.5,
-    0.15,
-    0.5,
-)
+BALL_D = 74
+BALL_GAP = 0.15
+WALL = 2.4
+GRIP = 6.5
+NECK_H = 4
+PEG_R = 4
+PEG_L = 6.5
+PEG_PLAY = 0.15
+CHAMFER = 0.5
+R_IN = BALL_D / 2 + BALL_GAP
+NECK_TOP = R_IN + WALL + NECK_H
 
 
 def P(name, expr, comment, unit=None):
@@ -54,7 +52,7 @@ def cmd(command, **params):
     return {"command": command, "params": params}
 
 
-SIZES = [
+PARAMS = [
     P("ball_d", f"{BALL_D} mm", "the ball: 74 mm for an outdoor ball, about 73 for an indoor one"),
     P(
         "ball_gap",
@@ -134,6 +132,19 @@ BACK_LOOP = [
     ),
 ]
 
+VERSIONS = {  # each version's loop: its parameters, its hole's direction, the check's test rod
+    EAR: {
+        "params": EAR_LOOP,
+        "hole": "Y",
+        "rod": {"base": [0, "loop_y - 15 mm", "loop_z"], "axis": [0, 1, 0]},
+    },
+    BACK: {
+        "params": BACK_LOOP,
+        "hole": "X",
+        "rod": {"base": ["-15 mm", "loop_y", "loop_z"], "axis": [1, 0, 0]},
+    },
+}
+
 ARM_DZ = "(arm_r - grip - foot - arm_z) / 1 mm"  # the tip's drop below the shoulder, a number
 ARM_LEN = f"sqrt(pow(arm_reach / 1 mm, 2) + pow(arm_fwd / 1 mm, 2) + pow({ARM_DZ}, 2)) * 1 mm"
 
@@ -157,13 +168,14 @@ def ellipsoid(name, inset=None):
     ]
 
 
-def loop(axis, translate):
-    """The keyring loop: a ring turned so its hole runs along `axis`, moved, fused to the head."""
-    turn = [1, 0, 0] if axis == "Y" else [0, 1, 0]  # the ring's hole starts along Z
+def loop(hole):
+    """The keyring loop: a ring turned so its hole runs along `hole`, moved to its place, fused to
+    the head."""
+    turn = [1, 0, 0] if hole == "Y" else [0, 1, 0]  # the ring's hole starts along Z
     return [
         cmd("solid.torus", major="loop_R", minor="loop_r", body_name="Loop"),
         cmd("solid.move", bodies=["Loop"], axis=turn, angle="90 deg"),
-        cmd("solid.move", bodies=["Loop"], translate=translate),
+        cmd("solid.move", bodies=["Loop"], translate=[0, "loop_y", "loop_z"]),
         cmd("solid.combine", target="Head", tools=["Loop"], operation="join"),
     ]
 
@@ -178,8 +190,6 @@ def chamfer(body, x, z):
 def shell():
     """The shell round the ball, with its arms, neck and peg. The inside is cut last, so nothing
     joined to it reaches in towards the ball; its rim is a closed hoop under the window."""
-    r_in = BALL_D / 2 + BALL_GAP
-    neck_top = r_in + WALL + NECK_H
     ops = [
         cmd("solid.sphere", radius="r_out", body_name="Body"),
         cmd(
@@ -242,15 +252,14 @@ def shell():
             operation="cut",
             targets=["Body"],
         ),
-        chamfer("Body", math.sqrt(r_in**2 - GRIP**2), -GRIP),  # the rim's inner edge: a lead-in
-        chamfer("Body", PEG_R, neck_top + PEG_L),  # the peg's tip
+        chamfer("Body", math.sqrt(R_IN**2 - GRIP**2), -GRIP),  # the rim's inner edge: a lead-in
+        chamfer("Body", PEG_R, NECK_TOP + PEG_L),  # the peg's tip
     ]
 
 
-def head(ear_loop):
-    """The head: a squashed sphere with two leaning ears and the loop, its bottom cut flat round
-    a socket for the peg; then the face sunk into it."""
-    neck_top = BALL_D / 2 + BALL_GAP + WALL + NECK_H
+def head(hole):
+    """The head: a squashed sphere with two leaning ears and the loop (its hole along `hole`), its
+    bottom cut flat round a socket for the peg; then the face sunk into it."""
     ops = ellipsoid("Head")
     for side, name, tilt in (("", "Ear R", "ear_tilt"), ("-", "Ear L", "-ear_tilt")):
         ops += [
@@ -260,7 +269,7 @@ def head(ear_loop):
             cmd("solid.move", bodies=[name], translate=[f"{side}ear_x", 0, "head_z + ear_lift"]),
             cmd("solid.combine", target="Head", tools=[name], operation="join"),
         ]
-    ops += loop("Y", [0, "loop_y", "loop_z"]) if ear_loop else loop("X", [0, "loop_y", "loop_z"])
+    ops += loop(hole)
     ops += [
         cmd(
             "solid.box",
@@ -279,7 +288,7 @@ def head(ear_loop):
             operation="cut",
             targets=["Head"],
         ),
-        chamfer("Head", PEG_R + PEG_PLAY, neck_top),  # the socket's mouth, a first layer
+        chamfer("Head", PEG_R + PEG_PLAY, NECK_TOP),  # the socket's mouth, a first layer
     ]
     return ops + face()
 
@@ -330,12 +339,8 @@ def save(slug):
 
 
 def design(slug):
-    ear = slug == EAR
-    return SIZES + (EAR_LOOP if ear else BACK_LOOP) + shell() + head(ear) + [save(slug)]
-
-
-def cli():
-    return os.environ.get("SOLIDCRAFT_CLI", "solidcraft-cli")
+    version = VERSIONS[slug]
+    return PARAMS + version["params"] + shell() + head(version["hole"]) + [save(slug)]
 
 
 def git_dir(root):
@@ -347,32 +352,38 @@ def git_dir(root):
 
 
 def check(root):
-    """Each saved design at 74 and 73 mm, a test ball at the ball's place and a rod through the
-    loop: print what SolidCraft's interference check finds, and fail on any overlap."""
-    rods = {
-        EAR: {"base": [0, "loop_y - 15 mm", "loop_z"], "axis": [0, 1, 0]},
-        BACK: {"base": ["-15 mm", "loop_y", "loop_z"], "axis": [1, 0, 0]},
-    }
+    """Each saved design, as saved and at each size its model.yml lists, with a test ball at the
+    ball's place and a rod through the loop: print what SolidCraft's interference check finds,
+    and fail on any overlap."""
     clean = True
-    for slug, rod in rods.items():
-        for ball in ("74 mm", "73 mm"):
+    for slug, version in VERSIONS.items():
+        model = models.Model(root / "models" / slug)
+        for size, changes in {"as saved": {}, **models.sizes(model)}.items():
             script = [
-                cmd("parameters.change", name="ball_d", expression=ball),
+                *(
+                    cmd("parameters.change", name=name, expression=value)
+                    for name, value in changes.items()
+                ),
                 cmd("solid.sphere", diameter="ball_d", body_name="Test ball"),
-                cmd("solid.cylinder", radius="2.5 mm", height="30 mm", body_name="Test rod", **rod),
+                cmd(
+                    "solid.cylinder",
+                    radius="2.5 mm",
+                    height="30 mm",
+                    body_name="Test rod",
+                    **version["rod"],
+                ),
                 cmd("inspect.interference"),
             ]
             with tempfile.TemporaryDirectory() as scratch:
                 path, out = Path(scratch) / "check.json", Path(scratch) / "out.json"
                 path.write_text(json.dumps({"commands": script}))
-                design_path = root / "models" / slug / f"{slug}.sc"
                 subprocess.run(
                     [
-                        cli(),
+                        models.cli(),
                         "run",
                         str(path),
                         "--in",
-                        str(design_path),
+                        str(model.design),
                         "--results",
                         "--json-out",
                         str(out),
@@ -384,7 +395,7 @@ def check(root):
             found = found.get("result", found)
             print(
                 slug,
-                ball,
+                size,
                 "bodies",
                 found["checked"],
                 "overlaps",
@@ -400,7 +411,7 @@ if __name__ == "__main__":
     root = Path(sys.argv[1]).resolve()
     if sys.argv[2:] == ["--check"]:
         sys.exit(0 if check(root) else 1)
-    for slug in (EAR, BACK):
+    for slug in VERSIONS:
         (root / "models" / slug).mkdir(parents=True, exist_ok=True)
         out = git_dir(root) / f"{slug}-script.json"
         cmds = design(slug)

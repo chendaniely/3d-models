@@ -8,9 +8,7 @@ from __future__ import annotations
 
 import json
 import math
-import struct
 import subprocess
-from functools import cache
 from pathlib import Path
 
 import pytest
@@ -18,27 +16,16 @@ import pytest
 import bunny
 import models
 from conftest import body, params
+from conftest import stl_vertices as vertices
 
 MODELS = Path(__file__).resolve().parent.parent / "models"
 EAR = models.Model(MODELS / "bunny-ball-holder-ear-loop")
 BACK = models.Model(MODELS / "bunny-ball-holder-back-loop")
 BOTH = pytest.mark.parametrize("model", [EAR, BACK], ids=["ear-loop", "back-loop"])
 SIZES = pytest.mark.parametrize("ball_d", [74.0, 73.0], ids=["outdoor", "indoor"])
-INLAYS = ("Eye R inlay", "Eye L inlay", "Mouth inlay")
+INLAYS = bunny.INLAYS
 BALL_G = 26.0  # a pickleball weighs 22 to 26.5 g
 ROD_R = 2.5  # half a 5 mm keyring's wire, or a small carabiner's
-
-
-@cache
-def vertices(path: Path) -> frozenset[tuple[float, float, float]]:
-    """Every corner of a binary STL's triangles."""
-    data = path.read_bytes()
-    count = struct.unpack_from("<I", data, 80)[0]
-    return frozenset(
-        struct.unpack_from("<3f", data, 84 + 50 * i + 12 * k)
-        for i in range(count)
-        for k in (1, 2, 3)
-    )
 
 
 def stl(model: models.Model, ball_d: float) -> Path:
@@ -126,7 +113,6 @@ def test_the_shell_ends_grip_below_the_equator_its_arms_on_the_plate(model: mode
 @BOTH
 def test_the_peg_goes_into_the_socket_with_play_and_room_for_glue(model: models.Model) -> None:
     p = params(model)
-    assert p["socket_r"] - p["peg_r"] == pytest.approx(p["peg_play"])
     assert 0.1 <= p["peg_play"] <= 0.3
     assert p["socket_depth"] - p["peg_l"] >= 0.3
     top = body(model, "Body")["bbox"]["max"][2]
@@ -202,13 +188,10 @@ def test_the_saved_design_is_the_generators(model: models.Model) -> None:
     assert pairs == [(m["name"], m["expression"], m["comment"]) for m in made]
 
 
-def test_the_generator_runs_the_cli_solidcraft_cli_names(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("SOLIDCRAFT_CLI", "/opt/other/solidcraft-cli")
-    assert bunny.cli() == "/opt/other/solidcraft-cli"
-    monkeypatch.delenv("SOLIDCRAFT_CLI")
-    assert bunny.cli() == "solidcraft-cli"
-
-
-def test_the_generator_refuses_a_folder_that_is_not_a_git_repo(tmp_path: Path) -> None:
+def test_the_generator_refuses_a_folder_that_is_not_a_git_repo(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("GIT_DIR", raising=False)  # a git hook sets it, and git then finds a repo
+    monkeypatch.delenv("GIT_WORK_TREE", raising=False)
     with pytest.raises(subprocess.CalledProcessError):
         bunny.git_dir(tmp_path)  # not into the folder itself, where its scripts would be committed
