@@ -28,7 +28,7 @@ SolidCraft's interference check on both designs.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Phase end, step 7: the changelog and status.
+**Now:** Phase end, step 8: the PR, waiting on Dan's OK to push.
 
 ***
 
@@ -894,7 +894,7 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
   nothing to rewrite; Phase 3's three Later rows, S43 to S45, all stay optional (Q&A 9 to 11)
 - [x] **6. The retro** (`…-phase-3-retro.md`, with its Design-page line): next phase, Tier 2 with
   one reviewer under both headings
-- [ ] **7. The changelog and status**
+- [x] **7. The changelog and status**
 - [ ] **8. The PR:** `chore(repo): 🤖 merge Phase 3: the bunny ball holder (#N)`; it adds the
   two models' STL and PNG files, which no scan can read, so the push waits for Dan's look at each
   by name
