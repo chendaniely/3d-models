@@ -49,6 +49,7 @@ size's label.
 |---|---|---|---|
 | 9 | Scenario: both bunny designs are ready, and S43 (Dan prints one, its rim first to try the snap, then pushes his own balls in) sits in Later. What does Dan expect? | Keep it optional: it stays in Later; Dan prints when he likes and says how it went, and the model's status then turns `printed`. Not chosen: a Phase 4 with a [Dan] task, or dropping it | none given: he chose the recommended option |
 | 10 | Scenario: Dan asks for the next generated model. S44 would first give the generators one shared helper, one `make` target that writes and saves every generated design, and one overlap-check target. What does Dan expect? | Keep it optional: it stays in Later and is done as the first step of the next generated model, built against what that model needs. Not chosen: a small Phase 4 for it now, or dropping it | none given: he chose the recommended option |
+| 11 | Scenario: a visitor browses the Models page; the two bunny cards look alike apart from their titles, and the 73 mm download says only "for 73 mm". S45 would let a `model.yml` pick its picture's view (from behind) and label a size ("for an indoor ball"). What does Dan expect? | Keep it optional: it stays in Later, and the titles and notes tell the versions and sizes apart for now. Not chosen: a small Phase 4 for it now, or dropping it | none given: he chose the recommended option |
 
 ## Decided without Dan
 

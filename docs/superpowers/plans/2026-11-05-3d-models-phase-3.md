@@ -28,7 +28,7 @@ SolidCraft's interference check on both designs.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Phase end, step 5: the forward look, and the Later rows offered to Dan.
+**Now:** Phase end, step 6: the retro.
 
 ***
 
@@ -890,7 +890,8 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
 - [x] **4. The phase-end list worked through:** five rows fixed in `1eebe3f`, two moved to Later
   (S44); the end council's findings fixed in `1eebe3f`, `b5ef976` and `c55ab15`, or moved to
   Later (S44, S45), as its decisions table records
-- [ ] **5. The forward look, and the Later rows offered to Dan**
+- [x] **5. The forward look, and the Later rows offered to Dan:** no later phase is planned, so
+  nothing to rewrite; Phase 3's three Later rows, S43 to S45, all stay optional (Q&A 9 to 11)
 - [ ] **6. The retro** (`…-phase-3-retro.md`, with its Design-page line)
 - [ ] **7. The changelog and status**
 - [ ] **8. The PR:** `chore(repo): 🤖 merge Phase 3: the bunny ball holder (#N)`; it adds the
