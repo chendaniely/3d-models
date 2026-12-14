@@ -28,7 +28,7 @@ SolidCraft's interference check on both designs.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Phase end, step 2: the rest of the ledger copied into the plan.
+**Now:** Phase end, step 3: the phase-end council.
 
 ***
 
@@ -882,7 +882,8 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
   **Ruling:** Q&A 4's "one fresh review of the whole branch at the end" is executing-plans'
   default; `AGENTS.md`'s *Each task's loop*, which outranks it (*Overrides*), adds Task 1's own
   review, so the branch had two. If wrong: one round of review spent.
-- [ ] **2. The rest of the ledger copied into the plan**
+- [x] **2. The rest of the ledger copied into the plan:** its one line, `Task 1: complete (commits
+  0a70660..5240621, 5 parked)`, which Task 1's close carries; then its git-ignored folder removed
 - [ ] **3. The phase-end council** (`…-phase-3-end-council.md`, with its Design-page line)
 - [ ] **4. The phase-end list worked through**
 - [ ] **5. The forward look, and the Later rows offered to Dan**
