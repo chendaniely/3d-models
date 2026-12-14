@@ -12,7 +12,7 @@ light up to 24 inches out from a corner wall, under a printed shade.
 can turn, its picture, its measurements and print settings, and the `.stl` and `.sc` files to
 download.
 
-**Status:** Phases 1 and 2 have merged and the gallery is live, with the fit-test coupon, two gauges
+**Status:** Phases 1, 2 and 3 have merged and the gallery is live, with the fit-test coupon, two gauges
 that read a dowel's real diameter (a taper card and a hole grid), and the rail's five parts. Those
 five are designs at placeholder sizes, not yet printed or load-tested: printing, testing and
 installing the rail are paused (Phase 2 Q&A 15). Phase 3 adds a bunny that holds a pickleball,
