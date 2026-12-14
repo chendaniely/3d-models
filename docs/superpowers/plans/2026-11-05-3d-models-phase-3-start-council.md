@@ -240,3 +240,32 @@ the boolean flags; two model folders, since the versions differ in shape, not ju
 Verdict: the generator and tests are close to minimal. Remove the stray scratch docs so `make
 check` passes and turn the arm numbers into parameters before closing; the rest is optional
 tidying.
+
+## Decisions
+
+Each claim was checked against the code before acting: the CLI's version (`solidcraft-cli
+--version` prints 0.63.0), the centre of mass from eval.json, the rim's arc in the STL, and the
+scratch copies against their originals in the session's folder. The reports' commit counted 17
+minor findings; there are 14. "Fixed" means fixed in the phase start commit (docs) or in Task 1's
+build, whose listing the phase start commit rewrites.
+
+| Finding | Severity | Decision |
+|---|---|---|
+| Security 1, simplicity 1: the scratch folder's copies in the repo | Critical | Dan: removed (Q&A 6); he was told the scratch design's proportions were picked by eye from his photo (Q&A 8) |
+| Goal fit 1, reliability 1: B's loop below the centre of mass | Important | Dan: the loop on the back of the head (Q&A 7); a test holds each loop above the centre of mass |
+| Security 2 and 3: the push gate, and the likeness item's options | Important | Dan: publish as it is (Q&A 8); no standing push OK is asked, so each push waits for his look at its binary files by name; the spec's open item is settled |
+| Goal fit 4, reliability 5, security 4: the CLI's version | Important | fixed: 0.63.0 in the README, the spec, the plan and the Q&A (decided without Dan 7) |
+| Goal fit 2: `clearance` read by the gallery as a printer fit | Important | fixed: renamed `ball_gap` (decided without Dan 8) |
+| Reliability 3 and 4: the rattle, and the first layer's squash | Important | fixed: `ball_gap` 0.15, `grip` 6.5, 0.5 mm bevels on the rim, the socket and the peg; a test bounds the drop at 1.5 mm (decided without Dan 8) |
+| Reliability 2, goal fit 8: the rim a C-clip | Important | fixed: a closed hoop under a smaller window; a test holds it all the way round (decided without Dan 9) |
+| Goal fit 3, reliability 7: the slicer's routes | Important | fixed: one-colour and AMS routes in the notes (decided without Dan 11) |
+| Goal fit 5, reliability 8: tests on the parameters, not the build | Important | fixed: the fit tests read the built STLs at both sizes; the interference check is `uv run scripts/bunny.py . --check` (decided without Dan 12) |
+| Simplicity 2, reliability 6: the arms' typed-in numbers, their tips above the plate | Important | fixed: the arm's lean as parameters, its length worked out by SolidCraft, the tips cut flat on the plate; `loop_gap` a parameter (decided without Dan 10) |
+| Goal fit 6: the inlays' cut from the head untested | Minor | fixed: the head's cylinder faces (the socket and both eyes) |
+| Goal fit 7: supports, the brim, the loop's hole | Minor | fixed in both `model.yml` files |
+| Reliability 9: `.git/` in a worktree; the generator and the designs drifting apart | Minor | fixed for `scripts/bunny.py` (`git rev-parse --git-dir`) with a test comparing its parameters with each saved design's; `scripts/gauges.py`'s same flaw goes on the phase-end list |
+| Simplicity 3 and 4: four skins; `ellipsoid()` keyed on a string | Minor | fixed: one skin, an `inset` argument |
+| Simplicity 5 and 6: tests restating the code; the notes' numbers untested | Minor | fixed: direct checks, the rim's parametrized on the STLs only, and a test reading the notes' numbers from the build |
+| Simplicity 7: the generators' shared helpers | Minor | kept, as the reviewer advised, until a third generator |
+| Simplicity 8: the plan's padding | Minor | fixed: the constraints point at the spec; the check takes `ball_d` by `parameters.change`, as `make models` does |
+| Simplicity 9: the phase end's review repeats Task 1's | Minor | Ruling: it runs as `AGENTS.md` says, from `main`'s merge base; with one task it costs one round |

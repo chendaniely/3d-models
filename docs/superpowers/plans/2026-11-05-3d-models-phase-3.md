@@ -3,26 +3,28 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development
 > (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use
 > checkbox (`- [ ]`) syntax for tracking. The project's `AGENTS.md` holds every rule for running
-> it and outranks this header where they differ. **Moved in from a scratch folder** (2026-12-13):
-> Dan's request, a short design and a four-task plan were worked out outside the repo, then moved
-> here at his word (Phase 3 Q&A 5). Their four tasks (the body, the head, the loops, the exports)
-> are one task here, since one generator writes every part of both versions and `make models`
-> already exports them. Every listing below was run in the `phase-3` working tree before it went
-> in. Dan chose to run it inline (Q&A 4).
+> it and outranks this header where they differ. Moved in from a scratch folder at Dan's word
+> (Phase 3 Q&A 5), its four tasks folded into one, since one generator writes every part of both
+> versions; **revised at Phase 3's start** after the
+> [phase-start council](2026-11-05-3d-models-phase-3-start-council.md) and Dan's answers to it
+> (Q&A 6 to 8). Every listing below was run in the `phase-3` working tree before it went in. Dan
+> chose to run it inline (Q&A 4).
 
 **Goal:** a round bunny that holds a pickleball in its shell, the ball showing through a window in
 front, its head glued onto a peg, its eyes and X mouth sunk for a paint pen or a second colour; in
-two versions, a keyring loop behind the ears (A) and one on the back (B) (Q&A 1), each with STLs
-for a 74 mm outdoor ball and a 73 mm indoor one, on the gallery.
+two versions, a keyring loop behind the ears (A) and one on the back of the head (B) (Q&A 1 and
+7), each with STLs for a 74 mm outdoor ball and a 73 mm indoor one, on the gallery as it is (Q&A
+8).
 
 **Architecture:** one generator, `scripts/bunny.py`, writes each version's SolidCraft command
-script to `.git/`, as `scripts/gauges.py` does the gauges'; `solidcraft-cli run` saves each design
-as `models/<slug>/<slug>.sc`, every size a parameter, and Phase 1's `make models` builds its STLs,
-picture and measurements. A test holds the fit, the joint, the loops and the face to the spec from
-the measurements; SolidCraft's interference check, run once, proves nothing touches the ball.
+script to the git directory, as `scripts/gauges.py` does the gauges'; `solidcraft-cli run` saves
+each design as `models/<slug>/<slug>.sc`, every size a parameter, and Phase 1's `make models`
+builds its STLs, picture and measurements. A test holds the fit, the joint, the loops and the face
+to the spec from the measurements and the built STLs at both sizes; `uv run scripts/bunny.py .
+--check` runs SolidCraft's interference check on both designs.
 
-**Tech Stack:** Phase 1's pipeline (Python 3.12 under uv, solidcraft-cli 0.30.1, Quarto 1.11.6);
-PETG; a 74 mm outdoor pickleball, or a 73 mm indoor one.
+**Tech Stack:** Phase 1's pipeline (Python 3.12 under uv, Quarto 1.11.6) with solidcraft-cli
+0.63.0 (decided without Dan 7); PETG; a 74 mm outdoor pickleball, or a 73 mm indoor one.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
@@ -32,33 +34,26 @@ PETG; a 74 mm outdoor pickleball, or a 73 mm indoor one.
 
 ## Global Constraints
 
-- Every Phase 1 and Phase 2 constraint that applies holds (their plans' *Global Constraints*):
-  designs are plain-text JSON `.sc` files, `make models` builds them, `make check` passes.
-- Each version is saved for a 74 mm outdoor ball and lists `73 mm: {ball_d: 73 mm}` as a size
-  (decided without Dan 1).
-- The shell's inside is `clearance` 0.5 mm clear of the ball; its wall is 2.4 mm; its rim reaches
-  `grip` 8 mm below the ball's equator, so the opening is 0.4 to 1.2 mm narrower than the ball.
-- The peg on the body's neck is 4.0 mm in radius and 6.5 mm long; the head's socket is 0.15 mm
-  wider in radius (`peg_play`) and 7 mm deep.
-- The eyes and the X mouth are sunk 0.8 mm (`recess`); three inlay bodies fill them exactly.
-- Each loop is a ring with a 6 mm hole (`loop_R` 5, `loop_r` 2), sunk at least 2 mm into its part:
-  A's behind the ears, its hole front to back; B's on the back of the shell, its hole side to side.
+- Every Phase 1 and Phase 2 constraint that applies holds (their plans' *Global Constraints*).
+- The sizes and fits are the spec's *The bunny ball holder's design calls*, and the parameters in
+  `scripts/bunny.py` carry them; S39 to S42 are the scenarios.
 - Millimetres, Z up, the ball's centre at the origin, the face towards -Y.
 - Nothing in the repo names the character the bunny resembles, and the photo Dan shared stays out:
   the print in it isn't his.
-- Phase 3's STLs and pictures go out only after Dan's look at each by name and his call on the
-  bunny's likeness (the spec's *Open items*); until then nothing is pushed.
+- No standing push OK: each push waits for `make leaks privacy models-check` to pass and for Dan's
+  OK naming every STL and picture it adds (`AGENTS.md`; Q&A 8 settled the likeness).
 
 ## Review Focus
 
-1. **An indoor ball (73 mm):** it must still snap in and not rattle; the test holds the rim's
-   narrowing at 73 mm too, and the interference check runs at both sizes.
+1. **A ball of another size:** an indoor ball (73 mm) must snap in and not rattle; the tests read
+   the 73 mm STLs as well as the 74 mm ones, and `--check` runs at both sizes.
 2. **A peg too tight on a real printer:** 0.15 mm a side may bind on a printer that prints wide;
-   the notes say to sand it, or to set `peg_play` to 0.25 mm and export the head again.
-3. **Overhangs:** the head's underside, the ears, the arms and the inside of the shell's dome need
-   tree supports; the print settings say so. Not testable here.
-4. **A loop pulling out of its part:** each loop must be one body with its part and sunk at least
-   2 mm; the test holds both.
+   the socket's mouth is bevelled, and the notes say to sand the peg or set `peg_play` to 0.25 mm.
+3. **Overhangs and first layers:** the head's underside, the ears, the loop, the arms and the
+   inside of the shell's dome need tree supports, and the rim a brim; the print settings say so.
+   Not testable here.
+4. **A loop pulling out, or hanging the holder head-down:** each loop is one body with the head,
+   sunk at least 2 mm, and above the holder's centre of mass; the tests hold all three.
 5. **Paint-pen recesses too shallow to see:** the inlays' volumes prove the recesses are 0.8 mm
    deep over the eyes' and the mouth's areas; the notes give the depth.
 
@@ -75,25 +70,31 @@ PETG; a 74 mm outdoor pickleball, or a 73 mm indoor one.
 - Modify: the spec (S39 to S42 built), `README.md` (its status), the plan (the close)
 
 **Interfaces:**
-- Consumes: `scripts/models.py`'s `Model` and `sizes()`; `tests/conftest.py`'s `body()` and
-  `params()`; `make models`.
+- Consumes: `scripts/models.py`'s `Model`, `sizes()` and `read_yml()`; `tests/conftest.py`'s
+  `body()` and `params()`; `make models`.
 - Produces: two models whose bodies are `Body`, `Head`, `Eye R inlay`, `Eye L inlay` and
-  `Mouth inlay`, with the parameters `scripts/bunny.py` names (`ball_d`, `clearance`, `r_in`,
-  `peg_play`, `recess`, `loop_R`, and the rest).
+  `Mouth inlay`, with the parameters `scripts/bunny.py` names (`ball_d`, `ball_gap`, `grip`,
+  `peg_play`, `recess`, `loop_R`, `loop_y`, `loop_z`, and the rest); `bunny.design(slug)`.
 
 - [ ] **Step 0: Record the base:** `git rev-parse HEAD > "$(git rev-parse --git-dir)/TASK_BASE"`.
 - [ ] **Step 1: Write the failing test,** `tests/test_bunny_ball_holder.py`:
 
 ```python
-"""The bunny ball holder (S39 to S42): a pickleball snaps up into a round shell, a bunny's head
-glues onto the shell's neck, a keyring goes through a loop behind the ears or on the back, and the
-eyes and X mouth are sunk into the face for a paint pen or a second colour."""
+"""The bunny ball holder (S39 to S42): a pickleball snaps up past a closed rim into a round shell,
+a bunny's head glues onto the shell's neck, a keyring goes through a loop behind the ears (A) or
+on the back of the head (B), above the holder's centre of mass, and the eyes and X mouth are sunk
+into the face for a paint pen or a second colour. The fit is measured on the built STLs, at both
+ball sizes."""
 
 from __future__ import annotations
 
+import json
 import math
+import struct
+from functools import cache
 from pathlib import Path
 
+import bunny
 import pytest
 
 import models
@@ -103,15 +104,39 @@ MODELS = Path(__file__).resolve().parent.parent / "models"
 EAR = models.Model(MODELS / "bunny-ball-holder-ear-loop")
 BACK = models.Model(MODELS / "bunny-ball-holder-back-loop")
 BOTH = pytest.mark.parametrize("model", [EAR, BACK], ids=["ear-loop", "back-loop"])
-INDOOR_MM = 73.0  # an indoor ball, the size each model.yml lists
-ROD_R = 2.5  # half a 5 mm keyring's wire, or a small carabiner's
+SIZES = pytest.mark.parametrize("ball_d", [74.0, 73.0], ids=["outdoor", "indoor"])
 INLAYS = ("Eye R inlay", "Eye L inlay", "Mouth inlay")
+BALL_G = 26.0  # a pickleball weighs 22 to 26.5 g
+ROD_R = 2.5  # half a 5 mm keyring's wire, or a small carabiner's
 
 
-def rim(p: dict, ball_d: float) -> float:
-    """The shell's opening, across its rim at z = -grip, for a ball of this size."""
-    r_in = ball_d / 2 + p["clearance"]
-    return 2 * math.sqrt(r_in**2 - p["grip"] ** 2)
+@cache
+def vertices(path: Path) -> frozenset[tuple[float, float, float]]:
+    """Every corner of a binary STL's triangles."""
+    data = path.read_bytes()
+    count = struct.unpack_from("<I", data, 80)[0]
+    return frozenset(
+        struct.unpack_from("<3f", data, 84 + 50 * i + 12 * k)
+        for i in range(count)
+        for k in (1, 2, 3)
+    )
+
+
+def stl(model: models.Model, ball_d: float) -> Path:
+    return model.built("stl") if ball_d == 74.0 else model.sized("73 mm")
+
+
+def inside(model: models.Model, ball_d: float) -> list[tuple[float, float, float]]:
+    """The corners on the shell's inside: nearer the ball's centre than the middle of the wall."""
+    p = params(model)
+    middle = ball_d / 2 + p["ball_gap"] + p["wall"] / 2
+    return [v for v in vertices(stl(model, ball_d)) if math.hypot(*v) < middle]
+
+
+def rim(model: models.Model, ball_d: float) -> tuple[float, float]:
+    """The shell's narrowest opening below the ball's equator: its radius, and its depth."""
+    radius, depth = min((math.hypot(x, y), -z) for x, y, z in inside(model, ball_d) if z < 0)
+    return radius, depth
 
 
 @BOTH
@@ -119,33 +144,63 @@ def test_the_head_the_body_and_each_inlay_are_closed_bodies(model: models.Model)
     for name in ("Head", "Body", *INLAYS):
         b = body(model, name)
         assert b["closed"] and b["volume_mm3"] > 0
-    assert body(model, "Head")["kernel"]["shells"] == 1  # the ears and any loop fused on
-    assert body(model, "Body")["kernel"]["shells"] == 1  # the arms, neck, peg and any loop
+    assert body(model, "Head")["kernel"]["shells"] == 1  # the ears and the loop fused on
+    assert body(model, "Body")["kernel"]["shells"] == 1  # the arms, the neck and the peg
 
 
 @BOTH
 def test_it_is_saved_for_an_outdoor_ball_and_comes_in_an_indoor_size(model: models.Model) -> None:
-    assert params(model)["ball_d"] == pytest.approx(74.0)
-    assert models.sizes(model) == {"73 mm": {"ball_d": "73 mm"}}
-
-
-@BOTH
-@pytest.mark.parametrize("ball_d", [74.0, INDOOR_MM])
-def test_the_ball_snaps_past_the_rim_and_sits_loose_inside(
-    model: models.Model, ball_d: float
-) -> None:
     p = params(model)
-    assert p["r_in"] == pytest.approx(p["ball_d"] / 2 + p["clearance"])
-    assert p["r_out"] == pytest.approx(p["r_in"] + p["wall"])
-    assert 0.3 <= p["clearance"] <= 0.8
-    assert 0.4 <= ball_d - rim(p, ball_d) <= 1.2
+    assert p["ball_d"] == pytest.approx(74.0)
+    assert models.sizes(model) == {"73 mm": {"ball_d": "73 mm"}}
+    assert "clearance" not in p  # the gallery reads `clearance` as a dowel's printer fit
 
 
 @BOTH
-def test_the_shell_ends_grip_below_the_equator_with_nothing_lower(model: models.Model) -> None:
+@SIZES
+def test_nothing_touches_the_ball(model: models.Model, ball_d: float) -> None:
+    p = params(model)
+    nearest = min(math.hypot(*v) for v in vertices(stl(model, ball_d)))
+    assert nearest == pytest.approx(ball_d / 2 + p["ball_gap"], abs=0.02)
+    assert p["ball_gap"] >= 0.1
+
+
+@BOTH
+@SIZES
+def test_the_ball_snaps_past_the_rim_and_barely_rattles(model: models.Model, ball_d: float) -> None:
+    radius, depth = rim(model, ball_d)
+    assert 0.4 <= ball_d - 2 * radius <= 1.2
+    drop = depth - math.sqrt((ball_d / 2) ** 2 - radius**2)  # until the ball sits on the rim
+    assert drop <= 1.5
+
+
+@BOTH
+def test_the_rim_is_a_closed_hoop_under_the_window(model: models.Model) -> None:
+    p = params(model)
+    band = [v for v in inside(model, 74.0) if -p["grip"] <= v[2] <= -p["grip"] + 1]
+    sectors = {int(math.degrees(math.atan2(y, x)) // 30) for x, y, _ in band}
+    assert len(sectors) == 12  # the rim runs all the way round, the front included
+    assert p["window_z"] - p["window_r"] >= -p["grip"] + 3
+
+
+@BOTH
+def test_the_indoor_size_is_the_same_holder_round_a_smaller_ball(model: models.Model) -> None:
+    big, small = vertices(stl(model, 74.0)), vertices(stl(model, 73.0))
+
+    def span(points, axis):
+        return max(v[axis] for v in points) - min(v[axis] for v in points)
+
+    assert span(big, 0) - span(small, 0) == pytest.approx(1.0, abs=0.02)
+    assert max(v[2] for v in big) - max(v[2] for v in small) == pytest.approx(0.5, abs=0.02)
+
+
+@BOTH
+def test_the_shell_ends_grip_below_the_equator_its_arms_on_the_plate(model: models.Model) -> None:
     p, b = params(model), body(model, "Body")["bbox"]
     assert b["min"][2] == pytest.approx(-p["grip"], abs=0.01)
     assert 100 <= b["max"][0] - b["min"][0] <= 110  # the arms' tips
+    feet = [v for v in vertices(model.built("stl")) if v[2] < -p["grip"] + 0.01]
+    assert max(abs(x) for x, _, _ in feet) > p["r_out"] + 5  # each arm's tip stands on the plate
 
 
 @BOTH
@@ -160,13 +215,14 @@ def test_the_peg_goes_into_the_socket_with_play_and_room_for_glue(model: models.
 
 @BOTH
 def test_the_head_stands_flat_on_the_neck_and_covers_it(model: models.Model) -> None:
-    p, h = params(model), body(model, "Head")["bbox"]
+    p, head = params(model), body(model, "Head")
+    h = head["bbox"]
     assert h["min"][2] == pytest.approx(p["neck_top"], abs=0.01)
     assert 70 <= h["max"][2] - h["min"][2] <= 80  # to the ears' tips
     assert 57 <= h["max"][0] - h["min"][0] <= 62
     lift = p["head_lift"] / (p["head_r"] * p["head_sz"])
-    flat_r = p["head_r"] * p["head_sy"] * math.sqrt(1 - lift**2)  # the flat's narrow way
-    assert flat_r > p["neck_r"]
+    assert p["head_r"] * p["head_sy"] * math.sqrt(1 - lift**2) > p["neck_r"]  # the flat's width
+    assert head["face_types"]["cylinder"] >= 3  # the socket and both eyes are cut into it
 
 
 @BOTH
@@ -180,53 +236,97 @@ def test_the_inlays_fill_two_eyes_and_an_x_mouth_sunk_into_the_face(model: model
     assert 0.6 <= p["recess"] <= 1.2
 
 
-def test_the_ear_loop_takes_a_keyring_behind_the_ears() -> None:
+@BOTH
+def test_the_loop_hangs_the_holder_from_above_its_centre_of_mass(model: models.Model) -> None:
+    p, parts = params(model), [body(model, name) for name in ("Head", "Body", *INLAYS)]
+    mass = BALL_G + sum(b["mass_g"] for b in parts)  # printed solid, the ball's centre at z = 0
+    centre = sum(b["mass_g"] * b["center_of_mass"][2] for b in parts) / mass
+    assert p["loop_z"] + p["loop_R"] - p["loop_r"] > centre + 10  # where the keyring bears
+    assert 2 * (p["loop_R"] - p["loop_r"]) >= 2 * ROD_R + 0.5
+
+
+def test_the_ear_loop_stands_behind_the_ears_clear_of_the_head() -> None:
     p = params(EAR)
-    assert p["loop_R"] - p["loop_r"] >= ROD_R + 0.25
-    head_top = p["head_z"] + p["head_r"] * p["head_sz"]
-    assert p["loop_z"] - ROD_R > head_top  # a rod through it, front to back, clears the head
+    assert p["loop_R"] + p["loop_r"] - p["loop_up"] >= 2  # sunk into the head
+    assert p["loop_z"] - ROD_R > p["head_z"] + p["head_r"] * p["head_sz"]  # a rod clears its top
     assert p["loop_y"] - p["loop_r"] > p["ear_r"] * p["ear_sy"]  # behind the ears
-    across = p["loop_y"] / (p["head_r"] * p["head_sy"])
-    surface = p["head_z"] + p["head_r"] * p["head_sz"] * math.sqrt(1 - across**2)
-    assert surface - (p["loop_z"] - p["loop_R"] - p["loop_r"]) >= 2  # sunk into the head
-    assert body(EAR, "Head")["volume_mm3"] > body(BACK, "Head")["volume_mm3"] + 100
+    ring = [v for v in vertices(EAR.built("stl")) if abs(v[0]) < 8 and abs(v[1] - p["loop_y"]) < 3]
+    top = p["loop_z"] + p["loop_R"] + p["loop_r"]
+    assert max(v[2] for v in ring) == pytest.approx(top, abs=0.3)  # the ring is built there
 
 
-def test_the_back_loop_takes_a_keyring_off_the_shell() -> None:
+def test_the_back_loop_stands_off_the_back_of_the_head() -> None:
     p = params(BACK)
-    assert p["loop_R"] - p["loop_r"] >= ROD_R + 0.25
-    widest = math.sqrt(p["r_out"] ** 2 - (p["back_z"] - ROD_R) ** 2)  # the shell under the rod
-    assert p["back_y"] - ROD_R > widest  # a rod through it, side to side, clears the shell
-    surface = math.sqrt(p["r_out"] ** 2 - p["back_z"] ** 2)
-    assert surface - (p["back_y"] - p["loop_R"] - p["loop_r"]) >= 2  # sunk into the shell
-    back = body(BACK, "Body")["bbox"]["max"][1]
-    assert back == pytest.approx(p["back_y"] + p["loop_R"] + p["loop_r"], abs=0.01)
-    assert body(BACK, "Body")["volume_mm3"] > body(EAR, "Body")["volume_mm3"] + 100
+    assert 2 * p["loop_r"] - p["loop_gap"] >= 2  # sunk into the head
+    assert p["loop_y"] - ROD_R > p["head_r"] * p["head_sy"]  # a rod clears the head's back
+    back = body(BACK, "Head")["bbox"]["max"][1]
+    assert back == pytest.approx(p["loop_y"] + p["loop_R"] + p["loop_r"], abs=0.01)
+
+
+@BOTH
+def test_the_notes_give_the_fit_numbers(model: models.Model) -> None:
+    p = params(model)
+    notes = " ".join(models.read_yml(model)["notes"].split())  # Markdown: a line break is a space
+    radius, _ = rim(model, 74.0)
+    assert f"about {74.0 - 2 * radius:.1f} mm narrower than the ball" in notes
+    assert f"{2 * p['peg_play']:.1f} mm wider than the peg" in notes
+    assert f"sunk {p['recess']:g} mm" in notes
+    assert f"its {2 * (p['loop_R'] - p['loop_r']):g} mm hole" in notes
+
+
+@BOTH
+def test_the_saved_design_is_the_generators(model: models.Model) -> None:
+    saved = json.loads(model.design.read_text(encoding="utf-8"))["params"]
+    made = [c["params"] for c in bunny.design(model.slug) if c["command"] == "parameters.add"]
+    assert [(s["name"], s["expr"]) for s in saved] == [(m["name"], m["expression"]) for m in made]
 ```
 
-- [ ] **Step 2: Run it; watch it fail.** `make test`. Expected: the 18 new tests fail with
-  `FileNotFoundError: … bunny-ball-holder-back-loop.eval.json` (no model yet); the rest pass.
+- [ ] **Step 2: Run it; watch it fail.** `make test`. Expected: the new tests fail, each for a
+  missing model (`FileNotFoundError` for its eval.json) or, over a build from before the council,
+  for the council's findings (no `ball_gap`, an open rim, B's loop below the centre of mass, the
+  arms off the plate, the notes' numbers); the rest pass.
 - [ ] **Step 3: Write the generator,** `scripts/bunny.py`:
 
 ```python
 # /// script
 # requires-python = ">=3.12"
 # ///
-"""The bunny ball holder's design scripts: writes .git/<slug>-script.json in the repo root given as
-argv[1], one per version, the keyring loop behind the ears or on the back of the shell; each, run
+"""The bunny ball holder's designs: writes <git dir>/<slug>-script.json for the repo given as
+argv[1], one per version, the keyring loop behind the ears or on the back of the head; each, run
 by solidcraft-cli, saves models/<slug>/<slug>.sc. Then `make models` builds them.
-Usage: uv run scripts/bunny.py .   then, for each:   solidcraft-cli run .git/<slug>-script.json
+
+    uv run scripts/bunny.py .            then, for each:  solidcraft-cli run <the script>
+    uv run scripts/bunny.py . --check    each saved design at 74 and 73 mm, with a test ball and
+                                         a 5 mm rod through its loop: SolidCraft's interference
+                                         check must find no overlap (needs solidcraft-cli)
 
 Millimetres, Z up, the ball's centre at the origin, the face towards -Y. Five bodies: Body (the
-shell that holds the ball, its arms, its neck and the peg), Head (glued onto the peg) and the
-three inlays (the eyes and the X mouth, in a second colour). Every size is a parameter of the
-saved design: changing ball_d (73 mm for an indoor ball) rebuilds the whole holder."""
+shell that holds the ball, its arms, its neck and the peg), Head (glued onto the peg, with the
+loop) and the three inlays (the eyes and the X mouth, in a second colour). Every size is a
+parameter of the saved design: changing ball_d (73 mm for an indoor ball) rebuilds the holder."""
 
 import json
+import math
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 EAR, BACK = "bunny-ball-holder-ear-loop", "bunny-ball-holder-back-loop"
+INLAYS = ("Eye R inlay", "Eye L inlay", "Mouth inlay")
+
+# The sizes the chamfers' edge picks are worked out from; each pick then follows its edge.
+BALL_D, BALL_GAP, WALL, GRIP, NECK_H, PEG_R, PEG_L, PEG_PLAY, CHAMFER = (
+    74,
+    0.15,
+    2.4,
+    6.5,
+    4,
+    4,
+    6.5,
+    0.15,
+    0.5,
+)
 
 
 def P(name, expr, comment, unit=None):
@@ -241,21 +341,36 @@ def cmd(command, **params):
 
 
 SIZES = [
-    P("ball_d", "74 mm", "the ball: 74 mm for an outdoor ball, about 73 for an indoor one"),
-    P("clearance", "0.5 mm", "room round the ball inside the shell"),
-    P("wall", "2.4 mm", "the shell's thickness"),
-    P("grip", "8 mm", "how far below the ball's equator the shell reaches: the ball snaps past it"),
-    P("r_in", "ball_d / 2 + clearance", "the shell's inside"),
+    P("ball_d", f"{BALL_D} mm", "the ball: 74 mm for an outdoor ball, about 73 for an indoor one"),
+    P(
+        "ball_gap",
+        f"{BALL_GAP} mm",
+        "room round the ball inside the shell: small, so it can't rattle",
+    ),
+    P("wall", f"{WALL} mm", "the shell's thickness"),
+    P(
+        "grip",
+        f"{GRIP} mm",
+        "how far below the ball's equator the shell reaches: the ball snaps past",
+    ),
+    P("chamfer", f"{CHAMFER} mm", "the rim's, the socket's and the peg's bevels"),
+    P("r_in", "ball_d / 2 + ball_gap", "the shell's inside"),
     P("r_out", "r_in + wall", "the shell's outside"),
-    P("window_r", "24 mm", "the round window in front, where the ball shows"),
-    P("window_z", "-6 mm", "the window's centre, below the ball's"),
+    P("window_r", "18 mm", "the round window in front, where the ball shows"),
+    P("window_z", "15 mm", "the window's centre: its bottom stays 3 mm above the rim"),
     P("arm_r", "4.5 mm", "the stubby arms"),
+    P("arm_in", "4 mm", "how far inside the shell's outside each arm starts"),
+    P("arm_y", "-6 mm", "each arm's shoulder, forward of the ball's centre"),
+    P("arm_z", "6 mm", "each arm's shoulder, above the ball's centre"),
+    P("arm_reach", "12.5 mm", "each arm's tip, out past its shoulder"),
+    P("arm_fwd", "4 mm", "each arm's tip, forward of its shoulder"),
+    P("foot", "1 mm", "how far each tip sinks below the rim, cut flat as a foot on the plate"),
     P("neck_r", "12 mm", "the neck on top of the shell"),
-    P("neck_h", "4 mm", "the neck's height above the shell"),
+    P("neck_h", f"{NECK_H} mm", "the neck's height above the shell"),
     P("neck_top", "r_out + neck_h", "where the head sits"),
-    P("peg_r", "4 mm", "the peg on the neck that the head glues onto"),
-    P("peg_l", "6.5 mm", "the peg's length"),
-    P("peg_play", "0.15 mm", "room on each side of the peg in the head's socket"),
+    P("peg_r", f"{PEG_R} mm", "the peg on the neck that the head glues onto"),
+    P("peg_l", f"{PEG_L} mm", "the peg's length"),
+    P("peg_play", f"{PEG_PLAY} mm", "room on each side of the peg in the head's socket"),
     P("socket_r", "peg_r + peg_play", "the head's socket"),
     P("socket_depth", "7 mm", "the socket's depth: deeper than the peg, for the glue"),
     P("head_r", "29 mm", "half the head's width"),
@@ -270,7 +385,11 @@ SIZES = [
     P("ear_x", "13 mm", "each ear's centre off the middle"),
     P("ear_lift", "35.5 mm", "the ears' centres above the head's"),
     P("ear_tilt", "10 deg", "how far each ear leans out", unit="deg"),
-    P("recess", "0.8 mm", "how deep the eyes and the mouth are sunk, for a paint pen or the inlay"),
+    P(
+        "recess",
+        "0.8 mm",
+        "how deep the eyes and the mouth are sunk, for a paint pen or the inlays",
+    ),
     P("eye_r", "2 mm", "an eye"),
     P("eye_x", "9 mm", "each eye off the middle"),
     P("eye_up", "2 mm", "the eyes above the head's centre"),
@@ -292,25 +411,31 @@ EAR_LOOP = [
 ]
 
 BACK_LOOP = [
-    P("back_z", "10 mm", "the loop's centre height, on the back of the shell"),
+    P("loop_gap", "1.5 mm", "the loop's hole, off the back of the head"),
+    P("loop_z", "head_z", "the loop's centre height: the head's, above the centre of mass"),
     P(
-        "back_y",
-        "sqrt(pow(r_out / 1 mm, 2) - pow(back_z / 1 mm, 2)) * 1 mm + loop_R - loop_r + 1.5 mm",
-        "the loop's centre behind the ball's: its hole stands 1.5 mm off the shell",
+        "loop_y",
+        "head_r * head_sy + loop_R - loop_r + loop_gap",
+        "the loop's centre behind the head's",
     ),
 ]
 
+ARM_DZ = "(arm_r - grip - foot - arm_z) / 1 mm"  # the tip's drop below the shoulder, a number
+ARM_LEN = f"sqrt(pow(arm_reach / 1 mm, 2) + pow(arm_fwd / 1 mm, 2) + pow({ARM_DZ}, 2)) * 1 mm"
 
-def ellipsoid(name, radius):
-    """The head's shape, or one `radius` inside it: a sphere stretched by head_sy and head_sz."""
-    if radius == "head_r":
-        factors = [1, "head_sy", "head_sz"]
-    else:  # each half-axis `recess` shorter, so the shell between them is recess thick
-        factors = [
+
+def ellipsoid(name, inset=None):
+    """The head's shape, or (with `inset`) the same shape that much smaller on every half-axis."""
+    radius = "head_r" if inset is None else f"head_r - {inset}"
+    factors = (
+        [1, "head_sy", "head_sz"]
+        if inset is None
+        else [
             1,
-            f"(head_r * head_sy - recess) / ({radius})",
-            f"(head_r * head_sz - recess) / ({radius})",
+            f"(head_r * head_sy - {inset}) / ({radius})",
+            f"(head_r * head_sz - {inset}) / ({radius})",
         ]
+    )
     return [  # scaled at the origin, then moved: solid.scale's origin takes numbers only
         cmd("solid.sphere", radius=radius, body_name=name),
         cmd("solid.scale", bodies=[name], factors=factors),
@@ -318,20 +443,29 @@ def ellipsoid(name, radius):
     ]
 
 
-def loop(axis, translate, onto):
-    """The keyring loop: a ring turned so its hole runs along `axis`, moved, fused to `onto`."""
+def loop(axis, translate):
+    """The keyring loop: a ring turned so its hole runs along `axis`, moved, fused to the head."""
     turn = [1, 0, 0] if axis == "Y" else [0, 1, 0]  # the ring's hole starts along Z
     return [
         cmd("solid.torus", major="loop_R", minor="loop_r", body_name="Loop"),
         cmd("solid.move", bodies=["Loop"], axis=turn, angle="90 deg"),
         cmd("solid.move", bodies=["Loop"], translate=translate),
-        cmd("solid.combine", target=onto, tools=["Loop"], operation="join"),
+        cmd("solid.combine", target="Head", tools=["Loop"], operation="join"),
     ]
 
 
-def shell(back_loop):
-    """The shell round the ball, with its arms, neck, peg and (version B) the back loop. The
-    inside is cut last, so nothing joined to it reaches in towards the ball."""
+def chamfer(body, x, z):
+    """Bevel the round edge through (x, 0, z) on `body`; the pick follows it as sizes change."""
+    return cmd(
+        "solid.chamfer", edges=[[round(x, 3), 0, round(z, 3)]], distance="chamfer", body=body
+    )
+
+
+def shell():
+    """The shell round the ball, with its arms, neck and peg. The inside is cut last, so nothing
+    joined to it reaches in towards the ball; its rim is a closed hoop under the window."""
+    r_in = BALL_D / 2 + BALL_GAP
+    neck_top = r_in + WALL + NECK_H
     ops = [
         cmd("solid.sphere", radius="r_out", body_name="Body"),
         cmd(
@@ -351,27 +485,29 @@ def shell(back_loop):
             targets=["Body"],
         ),
     ]
-    for side in ("", "-"):  # each arm leans forward and down, its tip rounded
+    for side in ("", "-"):  # each arm leans forward and down, its rounded tip a foot on the plate
         ops += [
             cmd(
                 "solid.cylinder",
                 radius="arm_r",
-                height="13.68 mm",
-                base=[f"{side}(r_out - 1.4 mm)", "-6 mm", "6 mm"],
-                axis=[9.5 if side == "" else -9.5, -4, -9],
+                height=ARM_LEN,
+                base=[f"{side}(r_out - arm_in)", "arm_y", "arm_z"],
+                axis=[f"{side}arm_reach / 1 mm", "-arm_fwd / 1 mm", ARM_DZ],
                 operation="join",
                 targets=["Body"],
             ),
             cmd(
                 "solid.sphere",
                 radius="arm_r",
-                center=[f"{side}(r_out + 8.1 mm)", "-10 mm", "-3 mm"],
+                center=[
+                    f"{side}(r_out - arm_in + arm_reach)",
+                    "arm_y - arm_fwd",
+                    "arm_r - grip - foot",
+                ],
                 operation="join",
                 targets=["Body"],
             ),
         ]
-    if back_loop:
-        ops += loop("X", [0, "back_y", "back_z"], "Body")
     return ops + [
         cmd("solid.sphere", radius="r_in", operation="cut", targets=["Body"]),
         cmd(
@@ -392,14 +528,17 @@ def shell(back_loop):
             operation="cut",
             targets=["Body"],
         ),
+        chamfer("Body", math.sqrt(r_in**2 - GRIP**2), -GRIP),  # the rim's inner edge: a lead-in
+        chamfer("Body", PEG_R, neck_top + PEG_L),  # the peg's tip
     ]
 
 
 def head(ear_loop):
-    """The head: a squashed sphere with two leaning ears, its bottom cut flat round a socket for
-    the peg, (version A) the loop behind the ears; then the face sunk into it."""
-    ops = ellipsoid("Head", "head_r")
-    for side, name, tilt in (("", "EarR", "ear_tilt"), ("-", "EarL", "-ear_tilt")):
+    """The head: a squashed sphere with two leaning ears and the loop, its bottom cut flat round
+    a socket for the peg; then the face sunk into it."""
+    neck_top = BALL_D / 2 + BALL_GAP + WALL + NECK_H
+    ops = ellipsoid("Head")
+    for side, name, tilt in (("", "Ear R", "ear_tilt"), ("-", "Ear L", "-ear_tilt")):
         ops += [
             cmd("solid.sphere", radius="ear_r", body_name=name),
             cmd("solid.scale", bodies=[name], factors=["ear_sx", "ear_sy", "ear_sz"]),
@@ -407,8 +546,7 @@ def head(ear_loop):
             cmd("solid.move", bodies=[name], translate=[f"{side}ear_x", 0, "head_z + ear_lift"]),
             cmd("solid.combine", target="Head", tools=[name], operation="join"),
         ]
-    if ear_loop:
-        ops += loop("Y", [0, "loop_y", "loop_z"], "Head")
+    ops += loop("Y", [0, "loop_y", "loop_z"]) if ear_loop else loop("X", [0, "loop_y", "loop_z"])
     ops += [
         cmd(
             "solid.box",
@@ -427,30 +565,19 @@ def head(ear_loop):
             operation="cut",
             targets=["Head"],
         ),
+        chamfer("Head", PEG_R + PEG_PLAY, neck_top),  # the socket's mouth, a first layer
     ]
     return ops + face()
 
 
-INLAYS = ("Eye R inlay", "Eye L inlay", "Mouth inlay")
-
-
-def skin(name):
-    """The head's outer `recess` of skin, as a body called `name`."""
-    core = f"{name} core"
-    return (
-        ellipsoid(name, "head_r")
-        + ellipsoid(core, "head_r - recess")
-        + [cmd("solid.combine", target=name, tools=[core], operation="cut")]
-    )
-
-
 def face():
     """The eyes and the X mouth: shapes run out through the face, each kept only where it crosses
-    the head's skin. Those are the three inlays (an intersect splits apart pieces that don't
-    touch, so each is its own body), and they are cut from the head, kept."""
-    ops = []
-    for (name, x), inlay in zip((("Eye R", "eye_x"), ("Eye L", "-eye_x")), INLAYS[:2], strict=True):
-        ops += skin(inlay) + [
+    the head's outer `recess` of skin. Those are the three inlays; they are cut from the head,
+    kept."""
+    ops = ellipsoid("Skin") + ellipsoid("Skin core", inset="recess")
+    ops.append(cmd("solid.combine", target="Skin", tools=["Skin core"], operation="cut"))
+    for name, x in zip(INLAYS[:2], ("eye_x", "-eye_x"), strict=True):
+        ops.append(
             cmd(
                 "solid.cylinder",
                 radius="eye_r",
@@ -458,10 +585,9 @@ def face():
                 base=[x, 0, "head_z + eye_up"],
                 axis=[0, -1, 0],
                 body_name=name,
-            ),
-            cmd("solid.combine", target=inlay, tools=[name], operation="intersect"),
-        ]
-    for name, angle in (("Stroke A", "45 deg"), ("Stroke B", "-45 deg")):
+            )
+        )
+    for name, angle in ((INLAYS[2], "45 deg"), ("Stroke", "-45 deg")):
         ops += [
             cmd(
                 "solid.box",
@@ -474,10 +600,13 @@ def face():
             cmd("solid.move", bodies=[name], axis=[0, 1, 0], angle=angle),
             cmd("solid.move", bodies=[name], translate=[0, "-head_r / 2", "head_z - mouth_down"]),
         ]
+    ops.append(cmd("solid.combine", target=INLAYS[2], tools=["Stroke"], operation="join"))
+    ops += [
+        cmd("solid.combine", target=name, tools=["Skin"], operation="intersect", keep_tools=True)
+        for name in INLAYS
+    ]
     return ops + [
-        cmd("solid.combine", target="Stroke A", tools=["Stroke B"], operation="join"),
-        *skin(INLAYS[2]),
-        cmd("solid.combine", target=INLAYS[2], tools=["Stroke A"], operation="intersect"),
+        cmd("solid.remove", bodies=["Skin"]),
         cmd("solid.combine", target="Head", tools=list(INLAYS), operation="cut", keep_tools=True),
     ]
 
@@ -488,15 +617,73 @@ def save(slug):
 
 def design(slug):
     ear = slug == EAR
-    loop_params = EAR_LOOP if ear else BACK_LOOP
-    return SIZES + loop_params + shell(not ear) + head(ear) + [save(slug)]
+    return SIZES + (EAR_LOOP if ear else BACK_LOOP) + shell() + head(ear) + [save(slug)]
+
+
+def git_dir(root):
+    out = subprocess.run(
+        ["git", "rev-parse", "--git-dir"], cwd=root, capture_output=True, text=True
+    )
+    return (root / out.stdout.strip()).resolve()
+
+
+def check(root):
+    """Each saved design at 74 and 73 mm, a test ball at the ball's place and a rod through the
+    loop: print what SolidCraft's interference check finds, and fail on any overlap."""
+    rods = {
+        EAR: {"base": [0, "loop_y - 15 mm", "loop_z"], "axis": [0, 1, 0]},
+        BACK: {"base": ["-15 mm", "loop_y", "loop_z"], "axis": [1, 0, 0]},
+    }
+    clean = True
+    for slug, rod in rods.items():
+        for ball in ("74 mm", "73 mm"):
+            script = [
+                cmd("parameters.change", name="ball_d", expression=ball),
+                cmd("solid.sphere", diameter="ball_d", body_name="Test ball"),
+                cmd("solid.cylinder", radius="2.5 mm", height="30 mm", body_name="Test rod", **rod),
+                cmd("inspect.interference"),
+            ]
+            with tempfile.TemporaryDirectory() as scratch:
+                path, out = Path(scratch) / "check.json", Path(scratch) / "out.json"
+                path.write_text(json.dumps({"commands": script}))
+                design_path = root / "models" / slug / f"{slug}.sc"
+                subprocess.run(
+                    [
+                        "solidcraft-cli",
+                        "run",
+                        str(path),
+                        "--in",
+                        str(design_path),
+                        "--results",
+                        "--json-out",
+                        str(out),
+                        "--quiet",
+                    ],
+                    check=True,
+                )
+                found = json.loads(out.read_text())[-1]
+            found = found.get("result", found)
+            print(
+                slug,
+                ball,
+                "bodies",
+                found["checked"],
+                "overlaps",
+                found["interferences"],
+                "unchecked",
+                found["unchecked"],
+            )
+            clean = clean and not found["interferences"] and not found["unchecked"]
+    return clean
 
 
 if __name__ == "__main__":
-    root = Path(sys.argv[1])
+    root = Path(sys.argv[1]).resolve()
+    if sys.argv[2:] == ["--check"]:
+        sys.exit(0 if check(root) else 1)
     for slug in (EAR, BACK):
         (root / "models" / slug).mkdir(parents=True, exist_ok=True)
-        out = root / ".git" / f"{slug}-script.json"
+        out = git_dir(root) / f"{slug}-script.json"
         cmds = design(slug)
         out.write_text(json.dumps({"commands": cmds}, indent=1) + "\n")
         print(out, len(cmds))
@@ -514,126 +701,102 @@ size: a 74 mm outdoor ball
 sizes:
   73 mm: {ball_d: 73 mm}
 print:
-  Parts: split the STL to objects in the slicer; it holds the body, the head and the face's three inlays, put together
-  Orientation: as saved; split, each part drops to the plate the way up it prints, the head on its flat bottom and the body on its open rim
+  Parts: one STL holds the body, the head and the face's three inlays, put together; the notes say how to split it
+  Orientation: as saved, split apart, the head on its flat bottom and the body on its rim, its arms' tips on the plate
   Layer height: 0.2 mm
   Walls: 3
   Infill: 15%
-  Supports: tree supports, under the head and the ears, under the arms and inside the shell's dome
+  Supports: tree supports, under the head, the ears, the loop and the arms, and inside the shell's dome
+  Plate: a brim round the body's rim, and elephant's-foot compensation on, since the rim and the head's socket print as first layers
 notes: |
-  A round bunny holds a pickleball in its shell, the ball showing through a window in front.
-  Push the ball up into the shell from below: the rim is about 0.7 mm narrower than the ball, so
-  it snaps past and stays in, with 0.5 mm of room inside. The STL is for a 74 mm outdoor ball;
-  the 73 mm one is for an indoor ball. If another ball sits loose or won't go in, change
-  `ball_d` in the `.sc` to the ball's own size and export again.
+  A round bunny holds a pickleball in its shell, the ball showing through a round window in front.
+  Push the ball up into the shell from below: the rim is a closed hoop about 0.7 mm narrower than
+  the ball, bevelled so the ball starts in straight, so it snaps past and stays in, with 0.15 mm
+  of room inside so it can't rattle. The STL is for a 74 mm outdoor ball; the 73 mm one is for an
+  indoor ball. If another ball sits loose or won't go in, change `ball_d` in the `.sc` to the
+  ball's own size and export again.
 
-  The head glues onto the peg on the body's neck: the socket is 0.3 mm wider than the peg and
-  half a millimetre deeper, for the glue. If the peg won't go in, sand it, or set `peg_play` to
-  0.25 mm and export the head again. Print in PETG: its rim flexes as the ball goes in, where
-  PLA may crack.
+  The head glues onto the peg on the body's neck: the socket is 0.3 mm wider than the peg and half
+  a millimetre deeper, for the glue. If the peg won't go in, sand it, or set `peg_play` to 0.25 mm
+  and export again. Print in PETG: the rim stretches as the ball goes in, where PLA may crack.
 
-  The eyes and the X mouth are sunk 0.8 mm into the face. Colour them with a black paint pen, or
-  print the three inlays in a second colour with an AMS: load the head and its inlays as one
-  object of several parts and give the inlays the second filament.
+  The eyes and the X mouth are sunk 0.8 mm into the face. For one colour, split the STL to objects,
+  delete the three small inlays, and colour the recesses with a black paint pen. For a second
+  colour with an AMS, the inlays have to stay in their recesses: import the STL, split it to
+  parts (not objects), delete the body part, and give the three inlays the second filament; then
+  import the STL again, split it to objects, and keep only the body.
 
   The loop stands behind the ears, its 6 mm hole running front to back, for a keyring or a small
-  carabiner; the holder hangs from it upright, the ball underneath.
+  carabiner; the holder hangs upright from it, the ball underneath. If the hole prints tight, clear
+  it with a 6 mm drill.
 ```
 
   `models/bunny-ball-holder-back-loop/model.yml`:
 
 ```yaml
-title: Bunny ball holder, loop on the back
+title: Bunny ball holder, loop on the back of the head
 summary: >-
-  A round bunny that holds a pickleball in its shell, with a loop on its back so it hangs flat against a bag.
+  A round bunny that holds a pickleball in its shell, with a loop on the back of its head so it hangs upright against a bag.
 status: designed
 material: PETG
 size: a 74 mm outdoor ball
 sizes:
   73 mm: {ball_d: 73 mm}
 print:
-  Parts: split the STL to objects in the slicer; it holds the body, the head and the face's three inlays, put together
-  Orientation: as saved; split, each part drops to the plate the way up it prints, the head on its flat bottom and the body on its open rim
+  Parts: one STL holds the body, the head and the face's three inlays, put together; the notes say how to split it
+  Orientation: as saved, split apart, the head on its flat bottom and the body on its rim, its arms' tips on the plate
   Layer height: 0.2 mm
   Walls: 3
   Infill: 15%
-  Supports: tree supports, under the head and the ears, under the arms and inside the shell's dome
+  Supports: tree supports, under the head, the ears, the loop and the arms, and inside the shell's dome
+  Plate: a brim round the body's rim, and elephant's-foot compensation on, since the rim and the head's socket print as first layers
 notes: |
-  A round bunny holds a pickleball in its shell, the ball showing through a window in front.
-  Push the ball up into the shell from below: the rim is about 0.7 mm narrower than the ball, so
-  it snaps past and stays in, with 0.5 mm of room inside. The STL is for a 74 mm outdoor ball;
-  the 73 mm one is for an indoor ball. If another ball sits loose or won't go in, change
-  `ball_d` in the `.sc` to the ball's own size and export again.
+  A round bunny holds a pickleball in its shell, the ball showing through a round window in front.
+  Push the ball up into the shell from below: the rim is a closed hoop about 0.7 mm narrower than
+  the ball, bevelled so the ball starts in straight, so it snaps past and stays in, with 0.15 mm
+  of room inside so it can't rattle. The STL is for a 74 mm outdoor ball; the 73 mm one is for an
+  indoor ball. If another ball sits loose or won't go in, change `ball_d` in the `.sc` to the
+  ball's own size and export again.
 
-  The head glues onto the peg on the body's neck: the socket is 0.3 mm wider than the peg and
-  half a millimetre deeper, for the glue. If the peg won't go in, sand it, or set `peg_play` to
-  0.25 mm and export the head again. Print in PETG: its rim flexes as the ball goes in, where
-  PLA may crack.
+  The head glues onto the peg on the body's neck: the socket is 0.3 mm wider than the peg and half
+  a millimetre deeper, for the glue. If the peg won't go in, sand it, or set `peg_play` to 0.25 mm
+  and export again. Print in PETG: the rim stretches as the ball goes in, where PLA may crack.
 
-  The eyes and the X mouth are sunk 0.8 mm into the face. Colour them with a black paint pen, or
-  print the three inlays in a second colour with an AMS: load the head and its inlays as one
-  object of several parts and give the inlays the second filament.
+  The eyes and the X mouth are sunk 0.8 mm into the face. For one colour, split the STL to objects,
+  delete the three small inlays, and colour the recesses with a black paint pen. For a second
+  colour with an AMS, the inlays have to stay in their recesses: import the STL, split it to
+  parts (not objects), delete the body part, and give the three inlays the second filament; then
+  import the STL again, split it to objects, and keep only the body.
 
-  The loop sits on the back of the shell, its 6 mm hole running side to side, for a keyring or a
-  small carabiner; the holder hangs flat against a bag, its face out.
+  The loop stands off the back of the head, its 6 mm hole running side to side, for a keyring or a
+  small carabiner. It sits above the holder's centre of mass, so on a bag the shell rests against
+  the bag and the bunny hangs upright, face out. If the hole prints tight, clear it with a 6 mm
+  drill.
 ```
 
-- [ ] **Step 5: Build the designs.** `uv run scripts/bunny.py .`, then
-  `solidcraft-cli run .git/bunny-ball-holder-ear-loop-script.json` and
-  `solidcraft-cli run .git/bunny-ball-holder-back-loop-script.json` (each saves its `.sc`), then
-  `make models`. Expected: `2 built`. Then the interference check, run once, from a scratch file
-  outside the repo:
-
-```python
-"""Run once: both bunny designs, at 74 and 73 mm, with a test ball and a 5 mm rod through each
-loop; SolidCraft's interference check must find no overlap. Usage: python3 -I interference.py ."""
-import json, subprocess, sys, tempfile
-from pathlib import Path
-
-root = Path(sys.argv[1])
-ROD = {"ear": {"base": [0, -7, "loop_z"], "axis": [0, 1, 0]},
-       "back": {"base": [-15, "back_y", "back_z"], "axis": [1, 0, 0]}}
-for v, rod in ROD.items():
-    for ball in ("74 mm", "73 mm"):
-        script = root / ".git" / f"bunny-ball-holder-{v}-loop-script.json"
-        cmds = json.loads(script.read_text())["commands"][:-1]  # all but the save
-        for c in cmds:
-            if c["command"] == "parameters.add" and c["params"]["name"] == "ball_d":
-                c["params"]["expression"] = ball
-        cmds += [
-            {"command": "solid.sphere", "params": {"diameter": "ball_d", "body_name": "TestBall"}},
-            {"command": "solid.cylinder",
-             "params": {"radius": 2.5, "height": 30, "body_name": "Rod", **rod}},
-            {"command": "inspect.interference", "params": {}},
-        ]
-        with tempfile.TemporaryDirectory() as tmp:
-            path, out = Path(tmp) / "check.json", Path(tmp) / "out.json"
-            path.write_text(json.dumps({"commands": cmds}))
-            subprocess.run(["solidcraft-cli", "run", str(path), "--results", "--json-out", str(out)],
-                           check=True, capture_output=True)
-            last = json.loads(out.read_text())[-1]
-        found = last.get("result", last)
-        print(v, ball, "checked", found["checked"], "overlaps", found["interferences"],
-              "unchecked", found["unchecked"])
-```
-
-  Expected, for each version at 74 and 73 mm: `checked 7 overlaps [] unchecked []`.
+- [ ] **Step 5: Build the designs.** `uv run scripts/bunny.py .`, then `solidcraft-cli run
+  .git/bunny-ball-holder-ear-loop-script.json` and `solidcraft-cli run
+  .git/bunny-ball-holder-back-loop-script.json` (each saves its `.sc`), then `make models`.
+  Expected: `2 built`. Then `uv run scripts/bunny.py . --check`. Expected, for each version at 74
+  and 73 mm: `bodies 7 overlaps [] unchecked []`.
 - [ ] **Step 6: Run the checks; they pass.** `make test`, then `make check`.
 - [ ] **Step 7: Commit.** Write the message to a file:
 
 ```text
-feat(models): 🤖 the bunny ball holder, a loop behind the ears or on the back
+feat(models): 🤖 the bunny ball holder, a loop behind the ears or on the back of the head
 
 Two models from one generator, scripts/bunny.py, as the gauges' is: a
 round bunny that holds a pickleball in its shell, its head glued onto a
 peg, its eyes and X mouth sunk 0.8 mm with three inlays for a second
 colour; version A's keyring loop stands behind the ears, B's on the
-back (Phase 3 Q&A 1). Each is saved for a 74 mm outdoor ball with a
-73 mm size for an indoor one. The tests hold S39 to S42 from the
-measurements; they failed first with "18 failed", each a
-FileNotFoundError for a model's eval.json. SolidCraft's interference
-check, run once on both at 74 and 73 mm with a test ball and a 5 mm rod
-through each loop, found no overlap.
+back of the head, each above the holder's centre of mass (Phase 3 Q&A
+1 and 7). Each is saved for a 74 mm outdoor ball with a 73 mm size for
+an indoor one: the rim a closed hoop about 0.7 mm narrower than the
+ball, the ball 0.15 mm clear inside. The tests hold S39 to S42 from
+the measurements and the built STLs at both sizes; <the output line
+that showed them failing>. `uv run scripts/bunny.py . --check`,
+SolidCraft's interference check with a test ball and a 5 mm rod
+through each loop, finds no overlap at either size.
 
 Plan: docs/superpowers/plans/2026-11-05-3d-models-phase-3.md Task 1
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -641,6 +804,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
   `git add scripts/bunny.py tests/test_bunny_ball_holder.py models/bunny-ball-holder-ear-loop
   models/bunny-ball-holder-back-loop`, `git commit -F <file>`, `git log -1 --format='%(trailers)'`.
+  Nothing is pushed (*Global Constraints*).
 - [ ] **Step 8: Review, look forward, close.** Tier 2: Matt's `code-review`, two axes in two
   subagents, from the base; fix Critical and Important; at most one re-review. No later task
   consumes this one's names but the phase end. Docs: S39 to S42 `built` in the spec, the README's
@@ -680,7 +844,7 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
 - [ ] **7. The changelog and status**
 - [ ] **8. The PR:** `chore(repo): 🤖 merge Phase 3: the bunny ball holder (#N)`; it adds the
   two models' STL and PNG files, which no scan can read, so the push waits for Dan's look at each
-  by name and his call on the likeness (the spec's *Open items*)
+  by name
 - [ ] **9. After the merge:** both pages are live, their viewers load, and the live site loads
   nothing from another host
 
@@ -690,3 +854,4 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
 
 | Source | Severity | File | Item | Status |
 |---|---|---|---|---|
+| Phase start, reliability 9 | Minor | `scripts/gauges.py` | It writes its scripts to `<root>/.git/`, which is a file in a git worktree; `scripts/bunny.py` asks `git rev-parse --git-dir` | open |

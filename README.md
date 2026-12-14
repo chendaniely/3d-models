@@ -38,7 +38,8 @@ make docs     # render the site into website/_site
 
 You need [uv](https://docs.astral.sh/uv/), [Quarto](https://quarto.org/) 1.11.6,
 [gitleaks](https://github.com/gitleaks/gitleaks) and, for `make models`, SolidCraft's
-`solidcraft-cli` 0.30.1.
+`solidcraft-cli` 0.63.0: the bunny ball holder's designs need it, though the models before it
+were built with 0.30.1.
 
 ## Adding a model
 

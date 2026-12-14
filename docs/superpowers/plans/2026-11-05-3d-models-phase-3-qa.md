@@ -22,7 +22,7 @@ are Dan's instructions, recorded as answers.
 |---|---|---|---|
 | 1 | Scenario: Dan is heading to the court with the holder on his bag. How should it attach? | Both: version A with a loop between the ears (behind them, seen from the front), so it hangs upright with the ball underneath, and version B with a loop on the back of the body, so it hangs flat against the bag. Not chosen: a loop between the ears alone (the recommended option), a loop on the back alone, or no loop | "let's build A and B" |
 | 2 | Scenario: Dan snaps a ball into the holder and walks to the court with it bouncing on his bag. Which balls should it grip firmly? | Not answered: Dan sent his next message instead. Decided without Dan 1, below | none given |
-| 3 | Dan's instruction, after CADCraft turned out to draw in 2D only and its CLI wasn't installed: which tool builds it? | SolidCraft 0.30.1, through `solidcraft-cli`, as every model here is; its MCP server stays unregistered for now | "Yes, use the CLI" |
+| 3 | Dan's instruction, after CADCraft turned out to draw in 2D only and its CLI wasn't installed: which tool builds it? | SolidCraft, through `solidcraft-cli`, as every model here is (0.63.0, as installed: decided without Dan 7); its MCP server stays unregistered for now | "Yes, use the CLI" |
 | 4 | Dan's instruction: how the plan runs | Inline, in the session (superpowers:executing-plans), with one fresh review of the whole branch at the end | "Native, build it here" |
 | 5 | Dan's instruction: where the work lives | This repo, as Phase 3, by its rules (`AGENTS.md`) | "let's move this model and proccess into my https://github.com/chendaniely/3d-models repo" |
 
@@ -63,3 +63,24 @@ overrule.
    for the ears, a sphere's shell for the body) and every size are this repo's own; no file of the
    photo's print or the paid listing is used. Its likeness to a well-known children's character is
    for Dan to judge before it's published (the spec's *Open items*).
+7. **The CLI as installed, 0.63.0:** the bunny's designs are saved by solidcraft-cli 0.63.0 in its
+   newer format (`solidcraft/90`), which 0.30.1, the version the earlier models were built with,
+   may refuse; the README and the spec say so (the start council). If wrong: someone on 0.30.1
+   can't open the bunny's `.sc` until they update.
+8. **A fit that can't rattle** (the start council, reliability 3 and 4): `ball_gap` 0.15 mm,
+   renamed from `clearance`, which the gallery reads as a dowel's printer fit; `grip` 6.5 mm; a
+   0.5 mm bevel on the rim's inner edge, the socket's mouth and the peg's tip, against the first
+   layer's squash. The ball drops about 1 mm before it rests on the rim, not 3. If wrong: a ball
+   too tight to go in, until the rim is sanded or `ball_gap` raised; Dan's print decides (S43).
+9. **The rim a closed hoop** (reliability 2): the window shrinks to an 18 mm radius, centred 15 mm
+   up, so its bottom stays 3.5 mm above the rim. If wrong: less of the ball shows than in Dan's
+   photo.
+10. **The arms as feet and the face from one skin:** each arm's tip sinks 1 mm below the rim and is
+    cut flat, standing on the plate, its lean a set of parameters; the three inlays are cut from
+    one skin of the head (the simplicity review). If wrong: arms that look planted, not waving.
+11. **Two routes through the slicer** (goal fit 3): one colour, split to objects and delete the
+    inlays; an AMS, split to parts, delete the body, and import the STL again for the body. If
+    wrong: a slicer whose menus differ needs its own words.
+12. **The interference check as a command:** `uv run scripts/bunny.py . --check` runs it on both
+    saved designs at both sizes, needing SolidCraft as `make models` does; the tests read the built
+    STLs, so CI holds the fit without it (goal fit 5).
