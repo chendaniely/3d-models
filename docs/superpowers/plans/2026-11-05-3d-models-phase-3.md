@@ -28,7 +28,7 @@ SolidCraft's interference check on both designs.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Phase end, step 8: the PR, waiting on Dan's OK to push.
+**Now:** Phase end, step 8: the PR (#9), open; it merges once CI is green (Q&A 12).
 
 ***
 
