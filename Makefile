@@ -29,7 +29,7 @@ models: ## Rebuild each changed design's STLs, picture and measurements (needs S
 	uv run --frozen scripts/models.py build
 
 bunny-check: ## Check the bunny ball holder's designs for overlaps at 74 and 73 mm (needs SolidCraft)
-	uv run --frozen scripts/bunny.py . --check
+	uv run --frozen python scripts/bunny.py . --check
 
 models-check: ## Fail when a design has no build, a stale one, or the wrong name
 	uv run --frozen scripts/models.py check
