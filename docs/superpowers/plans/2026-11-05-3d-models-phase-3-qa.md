@@ -26,6 +26,17 @@ are Dan's instructions, recorded as answers.
 | 4 | Dan's instruction: how the plan runs | Inline, in the session (superpowers:executing-plans), with one fresh review of the whole branch at the end | "Native, build it here" |
 | 5 | Dan's instruction: where the work lives | This repo, as Phase 3, by its rules (`AGENTS.md`) | "let's move this model and proccess into my https://github.com/chendaniely/3d-models repo" |
 
+## The phase-start council (2026-12-13)
+
+The [phase-start council](2026-11-05-3d-models-phase-3-start-council.md) found three things only Dan
+could decide. The batch: (6) the scratch folder's files, copied into the repo when the session
+moved; (7) where version B's loop goes, since low on the shell it hangs head-down; (8) the bunny's
+likeness, before anything on `phase-3` is pushed.
+
+| # | Question | Answer | Dan's reason, in his words |
+|---|---|---|---|
+| 6 | Scenario: when the session moved into this repo, the app copied the scratch folder's `DESIGN.md`, `DECISIONS.md` and scratch plan in as untracked files; identical originals stay in the session's folder, one names the character, and they make `make check` fail. What does Dan expect? | Remove the three copies from the repo; the originals stay in the session's folder, and their content already lives on this page, in the spec and in the plan. Not chosen: moving them to a folder outside the repo, or leaving them untracked | none given: he chose the recommended option |
+
 ## Decided without Dan
 
 The mode is fully vibed, so each call below is the agent's, made on the evidence named, for Dan to
