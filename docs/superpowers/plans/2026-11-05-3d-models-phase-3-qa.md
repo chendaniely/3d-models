@@ -39,6 +39,16 @@ likeness, before anything on `phase-3` is pushed.
 | 7 | Scenario: version B hangs from its loop on Dan's bag strap. The head weighs about three times the body (111 g against 38 g printed solid), so with the loop low on the back of the shell (10 mm up, the holder's centre of mass about 47 mm up with a ball in it) it swings head-down. What does Dan expect? | B's loop moves up to the back of the head, above the centre of mass: the shell rests against the bag and the bunny hangs upright, face out; a test holds each loop above the centre of mass. This changes answer 1's "a loop on the back of the body" to the back of the head. Not chosen: keeping the loop low and saying it hangs head-down, or dropping version B | none given: he chose the recommended option |
 | 8 | Scenario: the bunny's round head, upright ears, dot eyes and X mouth look like a well-known children's character, and the repo and its gallery are public. What does Dan expect before anything on `phase-3` is pushed? (Told first: the scratch design's proportions were picked by eye from his photo; nothing was traced or measured from the print, and no file of it is used.) | Publish as it is: the X mouth stays, and both versions go to the public repo and gallery, still after his look at each binary file by name. Not chosen: a small smile in place of the X (the recommended option), or keeping `phase-3` off GitHub | none given |
 
+## The phase end's Later rows (2026-12-14)
+
+The phase end offers Dan each Later row Phase 3 added: plan it, keep it optional, or drop it. The
+batch: (9) S43, his print; (10) S44, the generators' shared helper; (11) S45, a picture's view and a
+size's label.
+
+| # | Question | Answer | Dan's reason, in his words |
+|---|---|---|---|
+| 9 | Scenario: both bunny designs are ready, and S43 (Dan prints one, its rim first to try the snap, then pushes his own balls in) sits in Later. What does Dan expect? | Keep it optional: it stays in Later; Dan prints when he likes and says how it went, and the model's status then turns `printed`. Not chosen: a Phase 4 with a [Dan] task, or dropping it | none given: he chose the recommended option |
+
 ## Decided without Dan
 
 The mode is fully vibed, so each call below is the agent's, made on the evidence named, for Dan to
