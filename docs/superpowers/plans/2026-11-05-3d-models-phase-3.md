@@ -28,7 +28,7 @@ SolidCraft's interference check on both designs.
 
 **Spec:** `docs/superpowers/specs/2026-11-05-3d-models-design.md`
 
-**Now:** Phase end, step 3: the phase-end council.
+**Now:** Phase end, step 4: the phase-end list worked through.
 
 ***
 
@@ -884,7 +884,9 @@ unticked box. This is the last phase planned: step 5 offers Dan each Later row b
   review, so the branch had two. If wrong: one round of review spent.
 - [x] **2. The rest of the ledger copied into the plan:** its one line, `Task 1: complete (commits
   0a70660..5240621, 5 parked)`, which Task 1's close carries; then its git-ignored folder removed
-- [ ] **3. The phase-end council** (`…-phase-3-end-council.md`, with its Design-page line)
+- [x] **3. The phase-end council** (`…-phase-3-end-council.md`, with its Design-page line): no
+  critical findings, 3 important (the notes' fix for a tight rim; the generator's inline block and
+  a shared helper for the next generator), 22 minor
 - [ ] **4. The phase-end list worked through**
 - [ ] **5. The forward look, and the Later rows offered to Dan**
 - [ ] **6. The retro** (`…-phase-3-retro.md`, with its Design-page line)
