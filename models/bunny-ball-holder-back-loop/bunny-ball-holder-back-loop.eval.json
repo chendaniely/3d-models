@@ -1,0 +1,1190 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 21409.146382178576,
+      "bbox": {
+        "max": [
+          52.55,
+          39.550000000000004,
+          50.05000000000001
+        ],
+        "min": [
+          -52.55,
+          -39.43605583724402,
+          -6.500000000000012
+        ]
+      },
+      "center_of_mass": [
+        1.4505835927524264e-12,
+        2.808899466297366,
+        17.21974184902149
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 35,
+      "face_types": {
+        "cone": 2,
+        "cylinder": 5,
+        "plane": 7,
+        "sphere": 4
+      },
+      "faces": 18,
+      "kernel": {
+        "edges": 46,
+        "faces": 20,
+        "shells": 1,
+        "vertices": 32
+      },
+      "mass_g": 35.36632225227327,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Body",
+      "notes": [],
+      "vertices": 24,
+      "volume_mm3": 27415.753683932766
+    },
+    {
+      "area_mm2": 11516.863664752416,
+      "bbox": {
+        "max": [
+          29.000000000000004,
+          38.18,
+          118.82057601307699
+        ],
+        "min": [
+          -29.000000000000004,
+          -26.679999999999996,
+          43.54999999999998
+        ]
+      },
+      "center_of_mass": [
+        2.827545802763855e-14,
+        0.13905768606541358,
+        67.86631779223441
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 60,
+      "face_types": {
+        "cone": 1,
+        "cylinder": 3,
+        "other": 7,
+        "plane": 14
+      },
+      "faces": 25,
+      "kernel": {
+        "edges": 60,
+        "faces": 25,
+        "shells": 1,
+        "vertices": 41
+      },
+      "mass_g": 111.00608923303494,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Head",
+      "notes": [],
+      "vertices": 41,
+      "volume_mm3": 86051.23196359297
+    },
+    {
+      "area_mm2": 37.00575509567167,
+      "bbox": {
+        "max": [
+          10.999997524954269,
+          -23.709802840051886,
+          69.54999924082296
+        ],
+        "min": [
+          7.000002636003568,
+          -25.828970175823244,
+          65.55000093774362
+        ]
+      },
+      "center_of_mass": [
+        9.010560332463733,
+        -24.811978448460323,
+        67.55385992729566
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "other": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 0.013629092701313324,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Eye R inlay",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 10.565188140552964
+    },
+    {
+      "area_mm2": 37.00575499172155,
+      "bbox": {
+        "max": [
+          -7.000002155734797,
+          -23.709803316185237,
+          69.55
+        ],
+        "min": [
+          -10.999997807778685,
+          -25.828970207646883,
+          65.55
+        ]
+      },
+      "center_of_mass": [
+        -9.010560332463735,
+        -24.811978448460323,
+        67.55385992729566
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 3,
+      "face_types": {
+        "cylinder": 1,
+        "other": 2
+      },
+      "faces": 3,
+      "kernel": {
+        "edges": 3,
+        "faces": 3,
+        "shells": 1,
+        "vertices": 2
+      },
+      "mass_g": 0.013629092701313274,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Eye L inlay",
+      "notes": [],
+      "vertices": 2,
+      "volume_mm3": 10.565188140552925
+    },
+    {
+      "area_mm2": 66.15832977108862,
+      "bbox": {
+        "max": [
+          3.0405597136688733,
+          -23.089003236219853,
+          60.590559571026326
+        ],
+        "min": [
+          -3.040559783238684,
+          -26.112341821328197,
+          54.509440840897845
+        ]
+      },
+      "center_of_mass": [
+        1.7182317246414312e-13,
+        -24.79812944424581,
+        57.51281901897473
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 36,
+      "face_types": {
+        "other": 2,
+        "plane": 12
+      },
+      "faces": 14,
+      "kernel": {
+        "edges": 36,
+        "faces": 14,
+        "shells": 1,
+        "vertices": 24
+      },
+      "mass_g": 0.02179870569866398,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Mouth inlay",
+      "notes": [],
+      "vertices": 24,
+      "volume_mm3": 16.898221471832542
+    }
+  ],
+  "body_count": 5,
+  "params": [
+    {
+      "comment": "the ball: 74 mm for an outdoor ball, about 73 for an indoor one",
+      "error": null,
+      "expression": "74 mm",
+      "model": false,
+      "name": "ball_d",
+      "unit": "mm",
+      "value": 74.0
+    },
+    {
+      "comment": "room round the ball inside the shell: small, so it can't rattle",
+      "error": null,
+      "expression": "0.15 mm",
+      "model": false,
+      "name": "ball_gap",
+      "unit": "mm",
+      "value": 0.15
+    },
+    {
+      "comment": "the shell's thickness",
+      "error": null,
+      "expression": "2.4 mm",
+      "model": false,
+      "name": "wall",
+      "unit": "mm",
+      "value": 2.4
+    },
+    {
+      "comment": "how far below the ball's equator the shell reaches: the ball snaps past",
+      "error": null,
+      "expression": "6.5 mm",
+      "model": false,
+      "name": "grip",
+      "unit": "mm",
+      "value": 6.5
+    },
+    {
+      "comment": "the rim's, the socket's and the peg's bevels",
+      "error": null,
+      "expression": "0.5 mm",
+      "model": false,
+      "name": "chamfer",
+      "unit": "mm",
+      "value": 0.5
+    },
+    {
+      "comment": "the shell's inside",
+      "error": null,
+      "expression": "ball_d / 2 + ball_gap",
+      "model": false,
+      "name": "r_in",
+      "unit": "mm",
+      "value": 37.15
+    },
+    {
+      "comment": "the shell's outside",
+      "error": null,
+      "expression": "r_in + wall",
+      "model": false,
+      "name": "r_out",
+      "unit": "mm",
+      "value": 39.55
+    },
+    {
+      "comment": "the round window in front, where the ball shows",
+      "error": null,
+      "expression": "18 mm",
+      "model": false,
+      "name": "window_r",
+      "unit": "mm",
+      "value": 18.0
+    },
+    {
+      "comment": "the window's centre: its bottom stays 3 mm above the rim",
+      "error": null,
+      "expression": "15 mm",
+      "model": false,
+      "name": "window_z",
+      "unit": "mm",
+      "value": 15.0
+    },
+    {
+      "comment": "the stubby arms",
+      "error": null,
+      "expression": "4.5 mm",
+      "model": false,
+      "name": "arm_r",
+      "unit": "mm",
+      "value": 4.5
+    },
+    {
+      "comment": "how far inside the shell's outside each arm starts",
+      "error": null,
+      "expression": "4 mm",
+      "model": false,
+      "name": "arm_in",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "comment": "each arm's shoulder, forward of the ball's centre",
+      "error": null,
+      "expression": "-6 mm",
+      "model": false,
+      "name": "arm_y",
+      "unit": "mm",
+      "value": -6.0
+    },
+    {
+      "comment": "each arm's shoulder, above the ball's centre",
+      "error": null,
+      "expression": "6 mm",
+      "model": false,
+      "name": "arm_z",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "comment": "each arm's tip, out past its shoulder",
+      "error": null,
+      "expression": "12.5 mm",
+      "model": false,
+      "name": "arm_reach",
+      "unit": "mm",
+      "value": 12.5
+    },
+    {
+      "comment": "each arm's tip, forward of its shoulder",
+      "error": null,
+      "expression": "4 mm",
+      "model": false,
+      "name": "arm_fwd",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "comment": "how far each tip sinks below the rim, cut flat as a foot on the plate",
+      "error": null,
+      "expression": "1 mm",
+      "model": false,
+      "name": "foot",
+      "unit": "mm",
+      "value": 1.0
+    },
+    {
+      "comment": "the neck on top of the shell",
+      "error": null,
+      "expression": "12 mm",
+      "model": false,
+      "name": "neck_r",
+      "unit": "mm",
+      "value": 12.0
+    },
+    {
+      "comment": "the neck's height above the shell",
+      "error": null,
+      "expression": "4 mm",
+      "model": false,
+      "name": "neck_h",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "comment": "where the head sits",
+      "error": null,
+      "expression": "r_out + neck_h",
+      "model": false,
+      "name": "neck_top",
+      "unit": "mm",
+      "value": 43.55
+    },
+    {
+      "comment": "the peg on the neck that the head glues onto",
+      "error": null,
+      "expression": "4 mm",
+      "model": false,
+      "name": "peg_r",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "comment": "the peg's length",
+      "error": null,
+      "expression": "6.5 mm",
+      "model": false,
+      "name": "peg_l",
+      "unit": "mm",
+      "value": 6.5
+    },
+    {
+      "comment": "room on each side of the peg in the head's socket",
+      "error": null,
+      "expression": "0.15 mm",
+      "model": false,
+      "name": "peg_play",
+      "unit": "mm",
+      "value": 0.15
+    },
+    {
+      "comment": "the head's socket",
+      "error": null,
+      "expression": "peg_r + peg_play",
+      "model": false,
+      "name": "socket_r",
+      "unit": "mm",
+      "value": 4.15
+    },
+    {
+      "comment": "the socket's depth: deeper than the peg, for the glue",
+      "error": null,
+      "expression": "7 mm",
+      "model": false,
+      "name": "socket_depth",
+      "unit": "mm",
+      "value": 7.0
+    },
+    {
+      "comment": "half the head's width",
+      "error": null,
+      "expression": "29 mm",
+      "model": false,
+      "name": "head_r",
+      "unit": "mm",
+      "value": 29.0
+    },
+    {
+      "comment": "the head's depth, as a share of its width",
+      "error": null,
+      "expression": "0.92",
+      "model": false,
+      "name": "head_sy",
+      "unit": "",
+      "value": 0.92
+    },
+    {
+      "comment": "the head's height, as a share of its width",
+      "error": null,
+      "expression": "0.88",
+      "model": false,
+      "name": "head_sz",
+      "unit": "",
+      "value": 0.88
+    },
+    {
+      "comment": "the head's centre above where it sits: its bottom is cut flat",
+      "error": null,
+      "expression": "22 mm",
+      "model": false,
+      "name": "head_lift",
+      "unit": "mm",
+      "value": 22.0
+    },
+    {
+      "comment": "the head's centre",
+      "error": null,
+      "expression": "neck_top + head_lift",
+      "model": false,
+      "name": "head_z",
+      "unit": "mm",
+      "value": 65.55
+    },
+    {
+      "comment": "an ear, before it is stretched",
+      "error": null,
+      "expression": "9 mm",
+      "model": false,
+      "name": "ear_r",
+      "unit": "mm",
+      "value": 9.0
+    },
+    {
+      "comment": "an ear's width, as a share of ear_r",
+      "error": null,
+      "expression": "0.8",
+      "model": false,
+      "name": "ear_sx",
+      "unit": "",
+      "value": 0.8
+    },
+    {
+      "comment": "an ear's thickness, as a share of ear_r",
+      "error": null,
+      "expression": "0.5",
+      "model": false,
+      "name": "ear_sy",
+      "unit": "",
+      "value": 0.5
+    },
+    {
+      "comment": "an ear's length, as a share of ear_r",
+      "error": null,
+      "expression": "2",
+      "model": false,
+      "name": "ear_sz",
+      "unit": "",
+      "value": 2.0
+    },
+    {
+      "comment": "each ear's centre off the middle",
+      "error": null,
+      "expression": "13 mm",
+      "model": false,
+      "name": "ear_x",
+      "unit": "mm",
+      "value": 13.0
+    },
+    {
+      "comment": "the ears' centres above the head's",
+      "error": null,
+      "expression": "35.5 mm",
+      "model": false,
+      "name": "ear_lift",
+      "unit": "mm",
+      "value": 35.5
+    },
+    {
+      "comment": "how far each ear leans out",
+      "error": null,
+      "expression": "10 deg",
+      "model": false,
+      "name": "ear_tilt",
+      "unit": "deg",
+      "value": 0.17453292519943295
+    },
+    {
+      "comment": "how deep the eyes and the mouth are sunk, for a paint pen or the inlays",
+      "error": null,
+      "expression": "0.8 mm",
+      "model": false,
+      "name": "recess",
+      "unit": "mm",
+      "value": 0.8
+    },
+    {
+      "comment": "an eye",
+      "error": null,
+      "expression": "2 mm",
+      "model": false,
+      "name": "eye_r",
+      "unit": "mm",
+      "value": 2.0
+    },
+    {
+      "comment": "each eye off the middle",
+      "error": null,
+      "expression": "9 mm",
+      "model": false,
+      "name": "eye_x",
+      "unit": "mm",
+      "value": 9.0
+    },
+    {
+      "comment": "the eyes above the head's centre",
+      "error": null,
+      "expression": "2 mm",
+      "model": false,
+      "name": "eye_up",
+      "unit": "mm",
+      "value": 2.0
+    },
+    {
+      "comment": "each stroke of the X mouth: its width",
+      "error": null,
+      "expression": "1.6 mm",
+      "model": false,
+      "name": "mouth_w",
+      "unit": "mm",
+      "value": 1.6
+    },
+    {
+      "comment": "each stroke of the X mouth: its length",
+      "error": null,
+      "expression": "7 mm",
+      "model": false,
+      "name": "mouth_l",
+      "unit": "mm",
+      "value": 7.0
+    },
+    {
+      "comment": "the mouth below the head's centre",
+      "error": null,
+      "expression": "8 mm",
+      "model": false,
+      "name": "mouth_down",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "comment": "the keyring loop: its ring, to the middle of its wire",
+      "error": null,
+      "expression": "5 mm",
+      "model": false,
+      "name": "loop_R",
+      "unit": "mm",
+      "value": 5.0
+    },
+    {
+      "comment": "the loop's wire; its hole is 2 * (loop_R - loop_r) across",
+      "error": null,
+      "expression": "2 mm",
+      "model": false,
+      "name": "loop_r",
+      "unit": "mm",
+      "value": 2.0
+    },
+    {
+      "comment": "the loop's hole, off the back of the head",
+      "error": null,
+      "expression": "1.5 mm",
+      "model": false,
+      "name": "loop_gap",
+      "unit": "mm",
+      "value": 1.5
+    },
+    {
+      "comment": "the loop's centre height: the head's, above the centre of mass",
+      "error": null,
+      "expression": "head_z",
+      "model": false,
+      "name": "loop_z",
+      "unit": "mm",
+      "value": 65.55
+    },
+    {
+      "comment": "the loop's centre behind the head's",
+      "error": null,
+      "expression": "head_r * head_sy + loop_R - loop_r + loop_gap",
+      "model": false,
+      "name": "loop_y",
+      "unit": "mm",
+      "value": 31.18
+    }
+  ],
+  "sketches": [],
+  "timeline": [
+    {
+      "error": null,
+      "id": 1,
+      "ms": 4.074209,
+      "name": "Sphere1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 2,
+      "ms": 18.265584,
+      "name": "Cylinder1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 3,
+      "ms": 10.052416999999998,
+      "name": "Cylinder2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 4,
+      "ms": 39.042625,
+      "name": "Cylinder3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 5,
+      "ms": 235.002458,
+      "name": "Sphere2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 6,
+      "ms": 40.047667000000004,
+      "name": "Cylinder4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 7,
+      "ms": 118.776084,
+      "name": "Sphere3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 8,
+      "ms": 104.887084,
+      "name": "Sphere4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": "the cut leaves a closed cavity inside `Body` that opens on no face, taking 214765.77 mm³ (extend the tool through the face to open it)"
+    },
+    {
+      "error": null,
+      "id": 9,
+      "ms": 40.924292,
+      "name": "Box1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 10,
+      "ms": 131.829667,
+      "name": "Cylinder5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 11,
+      "ms": 160.955625,
+      "name": "Chamfer1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ChamferFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 12,
+      "ms": 163.967958,
+      "name": "Chamfer2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ChamferFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 13,
+      "ms": 2.300375,
+      "name": "Sphere5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 14,
+      "ms": 4.04475,
+      "name": "Scale1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ScaleFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 15,
+      "ms": 0.034125,
+      "name": "Move1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 16,
+      "ms": 2.3925,
+      "name": "Sphere6",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 17,
+      "ms": 4.0935,
+      "name": "Scale2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ScaleFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 18,
+      "ms": 0.014917,
+      "name": "Move2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 19,
+      "ms": 0.008375,
+      "name": "Move3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 20,
+      "ms": 19.779958999999998,
+      "name": "Combine1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 21,
+      "ms": 2.362416,
+      "name": "Sphere7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 22,
+      "ms": 3.9299169999999997,
+      "name": "Scale3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ScaleFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 23,
+      "ms": 0.017458,
+      "name": "Move4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 24,
+      "ms": 0.011125,
+      "name": "Move5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 25,
+      "ms": 24.820083,
+      "name": "Combine2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 26,
+      "ms": 3.324166,
+      "name": "Torus1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "TorusFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 27,
+      "ms": 0.023917,
+      "name": "Move6",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 28,
+      "ms": 0.008792,
+      "name": "Move7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 29,
+      "ms": 33.901416,
+      "name": "Combine3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 30,
+      "ms": 58.915417,
+      "name": "Box2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 31,
+      "ms": 15.441708,
+      "name": "Cylinder6",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 32,
+      "ms": 67.743708,
+      "name": "Chamfer3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ChamferFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 33,
+      "ms": 2.263,
+      "name": "Sphere8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 34,
+      "ms": 3.596417,
+      "name": "Scale4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ScaleFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 35,
+      "ms": 0.018083,
+      "name": "Move8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 36,
+      "ms": 2.119084,
+      "name": "Sphere9",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SphereFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 37,
+      "ms": 3.873708,
+      "name": "Scale5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "ScaleFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 38,
+      "ms": 0.011417,
+      "name": "Move9",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 39,
+      "ms": 154.880667,
+      "name": "Combine4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": "the cut leaves a closed cavity inside `Skin` that opens on no face, taking 75570.18 mm³ (extend the tool through the face to open it)"
+    },
+    {
+      "error": null,
+      "id": 40,
+      "ms": 1.9745409999999999,
+      "name": "Cylinder7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 41,
+      "ms": 1.819917,
+      "name": "Cylinder8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 42,
+      "ms": 1.426,
+      "name": "Box3",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 43,
+      "ms": 0.03125,
+      "name": "Move10",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 44,
+      "ms": 0.019875,
+      "name": "Move11",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 45,
+      "ms": 1.164833,
+      "name": "Box4",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "BoxFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 46,
+      "ms": 0.020125,
+      "name": "Move12",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 47,
+      "ms": 0.020083,
+      "name": "Move13",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "MoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 48,
+      "ms": 5.3156669999999995,
+      "name": "Combine5",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 49,
+      "ms": 28.983958,
+      "name": "Combine6",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 50,
+      "ms": 31.405208,
+      "name": "Combine7",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 51,
+      "ms": 59.330959,
+      "name": "Combine8",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 52,
+      "ms": 0.014292,
+      "name": "Remove1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RemoveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 53,
+      "ms": 172.999458,
+      "name": "Combine9",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    }
+  ],
+  "total": {
+    "area_mm2": 33066.17988678947,
+    "edges": 137,
+    "faces": 63,
+    "mass_g": 146.4214683764095,
+    "open_bodies_skipped": 0,
+    "vertices": 93,
+    "volume_mm3": 113505.01424527867
+  }
+}
